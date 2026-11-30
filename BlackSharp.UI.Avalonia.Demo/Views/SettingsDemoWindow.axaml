@@ -1,0 +1,107 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.UI.Avalonia.Demo.Views.SettingsDemoWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shared="clr-namespace:BlackSharp.UI.Avalonia.Controls;assembly=BlackSharp.UI.Avalonia"
+        xmlns:global="clr-namespace:BlackSharp.UI.Avalonia.Global;assembly=BlackSharp.UI.Avalonia"
+        xmlns:metrics="clr-namespace:BlackSharp.UI.Avalonia.Data;assembly=BlackSharp.UI.Avalonia"
+        xmlns:vm="using:BlackSharp.UI.Avalonia.Demo.ViewModels"
+        mc:Ignorable="d"
+        x:DataType="vm:SettingsDemoViewModel"
+        d:DataContext="{x:Static vm:SettingsDemoViewModel.DesignInstance}"
+        Title="Settings layout demo"
+        Width="800"
+        Height="500"
+        MinWidth="560"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner">
+    <shared:SettingsLayout SelectedIndex="0"
+                           CloseButtonContent="Close"
+                           CloseButtonCommand="{Binding CloseCommand}">
+        <shared:SettingsLayout.FooterLeadingContent>
+            <Button Command="{Binding ResetFontCommand}" Content="Restore Defaults"/>
+        </shared:SettingsLayout.FooterLeadingContent>
+
+        <shared:SettingsLayout.FooterStatusContent>
+            <TextBlock Text="Font changes apply live." TextWrapping="Wrap"/>
+        </shared:SettingsLayout.FooterStatusContent>
+
+        <TabItem Header="General">
+            <shared:SettingsCategoryPanel CategoryPaneWidth="160"
+                                          Categories="{Binding GeneralCategories}"
+                                          SelectedCategory="{Binding SelectedGeneralCategory, Mode=TwoWay}"
+                                          CategoryToggleToolTip="Toggle categories">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <Panel Margin="20">
+                        <StackPanel Spacing="10" IsVisible="{Binding IsAppearanceSelected}">
+                            <TextBlock FontSize="{metrics:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static global:GlobalFontSettings.Current}}"
+                                       FontWeight="SemiBold"
+                                       Text="Font size"/>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Slider x:Name="FontSizeSlider"
+                                        Minimum="8"
+                                        Maximum="28"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        Value="{Binding Font.FontSize, Mode=TwoWay}"
+                                        AutomationProperties.Name="Font size"/>
+                                <NumericUpDown x:Name="FontSizeNumeric"
+                                               Grid.Column="1"
+                                               Minimum="8"
+                                               Maximum="28"
+                                               Increment="1"
+                                               ClipValueToMinMax="True"
+                                               FormatString="0"
+                                               ParsingNumberStyle="Integer"
+                                               Value="{Binding Font.NumericFontSize, Mode=TwoWay}"
+                                               AutomationProperties.Name="Font size"/>
+                            </Grid>
+                            <TextBlock Text="Change the size to see the text and controls resize in both windows."
+                                       TextWrapping="Wrap"/>
+                            <TextBox PlaceholderText="Example text field"/>
+                            <CheckBox Content="Example checkbox" IsChecked="True"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="10" IsVisible="{Binding !IsAppearanceSelected}">
+                            <TextBlock FontSize="{metrics:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static global:GlobalFontSettings.Current}}"
+                                       FontWeight="SemiBold"
+                                       Text="Language"/>
+                            <TextBlock Text="Sample language selector." TextWrapping="Wrap"/>
+                            <ComboBox SelectedIndex="0" AutomationProperties.Name="Sample language">
+                                <ComboBoxItem Content="English"/>
+                                <ComboBoxItem Content="Deutsch"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Panel>
+                </ScrollViewer>
+            </shared:SettingsCategoryPanel>
+        </TabItem>
+
+        <TabItem Header="Behavior">
+            <shared:SettingsCategoryPanel CategoryPaneWidth="160"
+                                          Categories="{Binding BehaviorCategories}"
+                                          SelectedCategory="{Binding SelectedBehaviorCategory, Mode=TwoWay}"
+                                          CategoryToggleToolTip="Toggle categories">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <Panel Margin="20">
+                        <StackPanel Spacing="10" IsVisible="{Binding IsNavigationSelected}">
+                            <TextBlock FontSize="{metrics:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static global:GlobalFontSettings.Current}}"
+                                       FontWeight="SemiBold"
+                                       Text="Navigation"/>
+                            <CheckBox Content="Remember the last selected page" IsChecked="True"/>
+                        </StackPanel>
+                        <StackPanel Spacing="10" IsVisible="{Binding !IsNavigationSelected}">
+                            <TextBlock FontSize="{metrics:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static global:GlobalFontSettings.Current}}"
+                                       FontWeight="SemiBold"
+                                       Text="Notifications"/>
+                            <CheckBox Content="Show confirmation messages" IsChecked="True"/>
+                        </StackPanel>
+                    </Panel>
+                </ScrollViewer>
+            </shared:SettingsCategoryPanel>
+        </TabItem>
+    </shared:SettingsLayout>
+</Window>

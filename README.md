@@ -8,61 +8,27 @@
 [![Linux](https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black)](#platform-support)
 [![Build](https://img.shields.io/github/actions/workflow/status/Blacktempel/BlackSharp/master.yml?branch=master&label=Build&logo=githubactions&logoColor=white)](https://github.com/Blacktempel/BlackSharp/actions/workflows/master.yml)
 [![.NET Framework](https://img.shields.io/badge/Framework-4.7.2%20%7C%204.8.1-512BD4?logo=dotnet&logoColor=white&labelColor=555555)](#supported-net-versions)
-[![.NET](https://img.shields.io/badge/8%20%7C%209%20%7C%2010-912BD4?logo=dotnet&logoColor=white&labelColor=555555)](#supported-net-versions)
+[![.NET](https://img.shields.io/badge/8%20%7C%209%20%7C%2010%20%7C%2011-912BD4?logo=dotnet&logoColor=white&labelColor=555555)](#supported-net-versions)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Blacktempel)
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-003087?logo=paypal&logoColor=white)](https://paypal.me/Blacktempel)
 [![License](https://img.shields.io/badge/License-MPL--2.0-FF7518)](LICENSE)
 
 **Reusable .NET building blocks for application logic, device communication and desktop interfaces.**
 
-BlackSharp brings commonly needed functionality into a set of focused libraries:
-core utilities, USB HID communication, native serial and raw USB access, Startup services,
-MVVM helpers and Avalonia controls.
-
-The libraries are general-purpose components.
-
-## Key capabilities
-
-- **Everyday utilities** for collections, strings, files, byte and bit
-  operations, unit conversions, reflection, logging, asynchronous work & more
-- **USB HID communication** with device discovery, report metadata and
-  cancellable worker-based I/O on Windows and Linux
-- **Native serial and raw USB access** with configurable timeouts, flow control,
-  device discovery and platform-specific transports
-- **Startup services** for Windows and Linux, including service registration and management
-- **MVVM foundations** built on
-  [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet),
-  including view-model bases, drag-and-drop contracts and shared dialog models
-- **Avalonia desktop components** including dialogs, numeric text boxes, busy
-  indicators, reorderable controls, behaviors, converters and shared styles
-- **Modular dependencies** so utility and device-access consumers do not need to
-  bring in a desktop UI framework
-
-## Choosing a package
-
-Install the required packages through your IDE's NuGet package manager.
-
-Start with `BlackSharp.Core` for shared application utilities.
-
-Add `BlackSharp.IO.HID` for HID devices or `BlackSharp.IO.Ports` for serial and raw
-USB communication.
-
-Use `BlackSharp.Platform.Startup` to register boot or login startup commands
-and check process privileges on Windows and Linux.
-
-Use `BlackSharp.MVVM` for view-model infrastructure and
-`BlackSharp.UI.Avalonia` for the Avalonia integration.
+BlackSharp is a collection of .NET packages. Reference the
+packages your application needs. Each package README includes installation,
+platform requirements and usage examples.
 
 ## Projects
 
 | Project | NuGet package | Downloads | Purpose |
 | --- | --- | --- | --- |
-| [`BlackSharp.Core`](BlackSharp.Core/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.Core?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Core/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.Core?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Core/) | General-purpose utilities, conversions, collections, logging and native interop helpers |
-| [`BlackSharp.IO.HID`](BlackSharp.IO.HID/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.IO.HID?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.HID/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.IO.HID?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.HID/) | USB HID discovery, report handling and device streams |
-| [`BlackSharp.IO.Ports`](BlackSharp.IO.Ports/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.IO.Ports?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.Ports/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.IO.Ports?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.Ports/) | Native serial communication and raw USB device access |
-| [`BlackSharp.MVVM`](BlackSharp.MVVM/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.MVVM?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.MVVM/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.MVVM?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.MVVM/) | View-model bases and shared MVVM contracts |
-| [`BlackSharp.Platform.Startup`](BlackSharp.Platform.Startup/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.Platform.Startup?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Platform.Startup/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.Platform.Startup?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Platform.Startup/) | Cross-platform startup services for applications |
-| [`BlackSharp.UI.Avalonia`](BlackSharp.UI.Avalonia/) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.UI.Avalonia?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.UI.Avalonia?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia/) | Avalonia controls, dialogs, behaviors, styles and desktop integration |
+| [`BlackSharp.Core`](BlackSharp.Core/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.Core?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Core/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.Core?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Core/) | General-purpose utilities, conversions, collections, logging and native interop helpers |
+| [`BlackSharp.IO.HID`](BlackSharp.IO.HID/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.IO.HID?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.HID/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.IO.HID?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.HID/) | USB HID discovery, report handling and device streams |
+| [`BlackSharp.IO.Ports`](BlackSharp.IO.Ports/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.IO.Ports?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.Ports/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.IO.Ports?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.IO.Ports/) | Native serial communication and raw USB device access |
+| [`BlackSharp.MVVM`](BlackSharp.MVVM/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.MVVM?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.MVVM/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.MVVM?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.MVVM/) | View-model bases and shared MVVM contracts |
+| [`BlackSharp.Platform.Startup`](BlackSharp.Platform.Startup/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.Platform.Startup?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Platform.Startup/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.Platform.Startup?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.Platform.Startup/) | Cross-platform startup services for applications |
+| [`BlackSharp.UI.Avalonia`](BlackSharp.UI.Avalonia/README.md) | [![NuGet](https://img.shields.io/nuget/v/BlackSharp.UI.Avalonia?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia/) | [![Downloads](https://img.shields.io/nuget/dt/BlackSharp.UI.Avalonia?label=Downloads&logo=nuget&logoColor=white)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia/) | Avalonia controls, dialogs, behaviors, styles and desktop integration |
 
 ## Supported .NET versions
 
@@ -76,41 +42,11 @@ Use `BlackSharp.MVVM` for view-model infrastructure and
 | .NET 10              | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | .NET 11              | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-## Quick start
+## Platform support
 
-### Core utilities
-
-Reference `BlackSharp.Core` to use shared helpers without any UI or
-device-transport dependencies:
-
-```csharp
-using System;
-using BlackSharp.Core.Converters;
-using BlackSharp.Core.Converters.Enums;
-
-var mebibytes = DataUnitConverter.Convert(1048576m, DataUnit.Byte, DataUnit.MebiByte);
-
-Console.WriteLine($"{mebibytes} MiB");
-```
-
-### HID discovery
-
-Reference `BlackSharp.IO.HID` to enumerate HID interfaces on Windows or Linux:
-
-```csharp
-using System;
-using BlackSharp.IO.HID;
-
-foreach (var device in HIDDeviceEnumerator.GetDevices())
-{
-    Console.WriteLine($"{device.VendorID:X4}:{device.ProductID:X4} {device.ProductName}");
-}
-```
-
-Open a selected interface through `HIDDevice.Open()` or `TryOpen()` when your
-application is ready to communicate and dispose the returned stream when
-finished. Device-specific report formats still need to be implemented by the
-consumer.
+BlackSharp includes portable libraries as well as Windows- and Linux-specific
+implementations. See the individual [package READMEs](#projects) for native
+dependencies and platform limitations.
 
 ## Versioning
 
@@ -123,16 +59,10 @@ Use packages from the same BlackSharp release together.
 
 ## Troubleshooting and support
 
-For device-access failures, check permissions, the installed device driver,
-native dependencies and whether another application is using the device.
-For UI issues, distinguish a reusable BlackSharp component from the Avalonia
-backend and application-specific resource configuration.
-
 When opening a [GitHub issue](https://github.com/Blacktempel/BlackSharp/issues),
-include the affected package and version, target framework, operating system,
-architecture, a minimal reproduction and the complete exception. For device
-issues, include relevant device identifiers and transport settings; remove
-serial numbers, credentials and other sensitive data before posting.
+include the affected package, version, target framework, operating system,
+architecture, a minimal reproduction and the complete exception, if applicable.
+Remove credentials and other sensitive data before posting.
 
 ## Contributing
 
@@ -150,7 +80,7 @@ change. Contributors remain responsible for understanding, reviewing and
 testing their submissions, as well as for their correctness, security and
 license compliance.
 
-_AI tools have supported the development of this project, including
+_AI tools have supported the development of this project. This includes
 documentation and unit testing._
 
 ## License

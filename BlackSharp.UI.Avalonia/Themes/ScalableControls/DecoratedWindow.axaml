@@ -1,0 +1,49 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:controls="using:BlackSharp.UI.Avalonia.Controls"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="ScalableDecoratedWindowDecorationsTheme"
+                  TargetType="WindowDrawnDecorations"
+                  BasedOn="{StaticResource DecoratedWindowDecorationsTheme}">
+        <Setter Property="DefaultTitleBarHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Button">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.75, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Button > Viewbox">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.9166666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 2}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:DecoratedWindow}"
+                  TargetType="controls:DecoratedWindow"
+                  BasedOn="{StaticResource DecoratedWindowBaseTheme}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="TitleBarHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="WindowDecorationsTheme" Value="{StaticResource ScalableDecoratedWindowDecorationsTheme}"/>
+
+        <!-- Match the title grid's caption-button reserve to the scaled buttons. -->
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Border > Grid">
+            <Setter Property="(data:ScaledControlLayout.LastColumnWidth)" Value="{data:ScaleFontBinding Path=FontSize, Factor=11.583333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Image">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 10,0,0,0}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Border > Grid > TextBlock">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 10,0,0,0}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Border > Grid > ContentPresenter">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 8,0,0,0}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

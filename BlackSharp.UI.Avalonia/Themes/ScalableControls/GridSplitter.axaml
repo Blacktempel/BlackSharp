@@ -1,0 +1,15 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type GridSplitter}"
+                  TargetType="GridSplitter"
+                  BasedOn="{StaticResource {x:Type GridSplitter}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

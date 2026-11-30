@@ -1,0 +1,18 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type RefreshVisualizer}"
+                  TargetType="RefreshVisualizer"
+                  BasedOn="{StaticResource {x:Type RefreshVisualizer}}">
+        <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=8.333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="(data:ScaledFluentResources.RefreshIndicatorSize)" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ Grid#PART_Root">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=6.666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

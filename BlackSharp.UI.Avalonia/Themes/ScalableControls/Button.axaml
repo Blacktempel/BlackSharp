@@ -1,0 +1,74 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type Button}"
+                  TargetType="Button"
+                  BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type RepeatButton}"
+                  TargetType="RepeatButton"
+                  BasedOn="{StaticResource {x:Type RepeatButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ToggleButton}"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource {x:Type ToggleButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type HyperlinkButton}"
+                  TargetType="HyperlinkButton"
+                  BasedOn="{StaticResource {x:Type HyperlinkButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type SplitButton}"
+                  TargetType="SplitButton"
+                  BasedOn="{StaticResource {x:Type SplitButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <!-- Match both button parts and the chevron in the Fluent split template. -->
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Button#PART_PrimaryButton, ^:not(.fixed-template-metrics) /template/ Button#PART_SecondaryButton">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Button#PART_SecondaryButton > PathIcon">
+            <Setter Property="Width" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type DropDownButton}"
+                  TargetType="DropDownButton"
+                  BasedOn="{StaticResource {x:Type DropDownButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,6}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Width" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,10,0}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

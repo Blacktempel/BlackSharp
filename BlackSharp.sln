@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackSharp.Core", "BlackSha
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackSharp.UI.Avalonia", "BlackSharp.UI.Avalonia\BlackSharp.UI.Avalonia.csproj", "{AD5572DD-538F-471E-870B-B5F772FAB0AF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackSharp.UI.Avalonia.Demo", "BlackSharp.UI.Avalonia.Demo\BlackSharp.UI.Avalonia.Demo.csproj", "{98970C7E-E83F-4EE9-8715-E2853A27EF29}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackSharp.MVVM", "BlackSharp.MVVM\BlackSharp.MVVM.csproj", "{6B60BA61-549C-49A0-8853-02E59276B3EB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackSharp.Platform.Startup", "BlackSharp.Platform.Startup\BlackSharp.Platform.Startup.csproj", "{5D4D86CC-F315-459F-80EE-AD63E074A3F8}"
@@ -55,6 +57,10 @@ Global
 		{AD5572DD-538F-471E-870B-B5F772FAB0AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD5572DD-538F-471E-870B-B5F772FAB0AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD5572DD-538F-471E-870B-B5F772FAB0AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98970C7E-E83F-4EE9-8715-E2853A27EF29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98970C7E-E83F-4EE9-8715-E2853A27EF29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98970C7E-E83F-4EE9-8715-E2853A27EF29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98970C7E-E83F-4EE9-8715-E2853A27EF29}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6B60BA61-549C-49A0-8853-02E59276B3EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6B60BA61-549C-49A0-8853-02E59276B3EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B60BA61-549C-49A0-8853-02E59276B3EB}.Release|Any CPU.ActiveCfg = Release|Any CPU

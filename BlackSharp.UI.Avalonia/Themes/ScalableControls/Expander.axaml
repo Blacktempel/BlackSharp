@@ -1,0 +1,84 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="ScaledExpanderHeaderTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource FluentExpanderToggleButtonTheme}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 16,0,0,0}"/>
+        <Style Selector="^[IsVisible=True] /template/ Border#ExpandCollapseChevronBorder">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 20,0,8,0}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Path#ExpandCollapseChevron">
+            <Setter Property="Stretch" Value="Fill"/>
+            <Setter Property="StrokeThickness" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <!-- Set the chevron path and scaled dimensions for each expansion direction. -->
+    <ControlTheme x:Key="ScaledExpanderHeaderUpTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource ScaledExpanderHeaderTheme}">
+        <Style Selector="^[IsVisible=True] /template/ Path#ExpandCollapseChevron">
+            <Setter Property="Data" Value="M 0,7 L 7,0 L 14,7"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.1666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5833333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledExpanderHeaderDownTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource ScaledExpanderHeaderTheme}">
+        <Style Selector="^[IsVisible=True] /template/ Path#ExpandCollapseChevron">
+            <Setter Property="Data" Value="M 0,0 L 7,7 L 14,0"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.1666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5833333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledExpanderHeaderLeftTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource ScaledExpanderHeaderTheme}">
+        <Style Selector="^[IsVisible=True] /template/ Path#ExpandCollapseChevron">
+            <Setter Property="Data" Value="M 7,0 L 0,7 L 7,14"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5833333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.1666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledExpanderHeaderRightTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource ScaledExpanderHeaderTheme}">
+        <Style Selector="^[IsVisible=True] /template/ Path#ExpandCollapseChevron">
+            <Setter Property="Data" Value="M 0,0 L 7,7 L 0,14"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5833333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.1666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Expander}"
+                  TargetType="Expander"
+                  BasedOn="{StaticResource {x:Type Expander}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=8, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 16}"/>
+        <Style Selector="^:up /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="Theme" Value="{StaticResource ScaledExpanderHeaderUpTheme}"/>
+        </Style>
+        <Style Selector="^:down /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="Theme" Value="{StaticResource ScaledExpanderHeaderDownTheme}"/>
+        </Style>
+        <Style Selector="^:left /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="Theme" Value="{StaticResource ScaledExpanderHeaderLeftTheme}"/>
+        </Style>
+        <Style Selector="^:right /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="Theme" Value="{StaticResource ScaledExpanderHeaderRightTheme}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

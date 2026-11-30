@@ -1,0 +1,88 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="ScaledHorizontalSliderTrackButtonTheme"
+                  TargetType="RepeatButton"
+                  BasedOn="{StaticResource FluentSliderHorizontalRepeatButton}">
+        <Style Selector="^[IsVisible=True] /template/ Border#FocusTarget">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,-10}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Border#TrackBackground">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledVerticalSliderTrackButtonTheme"
+                  TargetType="RepeatButton"
+                  BasedOn="{StaticResource FluentSliderVerticalRepeatButton}">
+        <Style Selector="^[IsVisible=True] /template/ Border#FocusTarget">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,-10}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Border#TrackBackground">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledSliderThumbTheme"
+                  TargetType="Thumb"
+                  BasedOn="{StaticResource FluentSliderThumbTheme}">
+        <Style Selector="^[IsVisible=True] /template/ Border">
+            <Setter Property="CornerRadius" Value="{data:ScaledControlCornerRadius 10}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Slider}"
+                  TargetType="Slider"
+                  BasedOn="{StaticResource {x:Type Slider}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <!-- Scale the fixed tick bands along with the track and thumb in both Fluent templates. -->
+        <Style Selector="^:horizontal /template/ Grid#HorizontalTemplate">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="data:ScaledControlLayout.FirstRowHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="data:ScaledControlLayout.LastRowHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ Grid#VerticalTemplate">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="data:ScaledControlLayout.FirstColumnWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="data:ScaledControlLayout.LastColumnWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:horizontal /template/ TickBar">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ TickBar">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:horizontal /template/ TickBar#TopTickBar">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,0,4}"/>
+        </Style>
+        <Style Selector="^:horizontal /template/ TickBar#BottomTickBar">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,4,0,0}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ TickBar#LeftTickBar">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,4,0}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ TickBar#RightTickBar">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 4,0,0,0}"/>
+        </Style>
+
+        <Style Selector="^:horizontal /template/ RepeatButton#PART_DecreaseButton, ^:horizontal /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Theme" Value="{StaticResource ScaledHorizontalSliderTrackButtonTheme}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ RepeatButton#PART_DecreaseButton, ^:vertical /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Theme" Value="{StaticResource ScaledVerticalSliderTrackButtonTheme}"/>
+        </Style>
+        <Style Selector="^:horizontal /template/ Thumb, ^:vertical /template/ Thumb">
+            <Setter Property="Theme" Value="{StaticResource ScaledSliderThumbTheme}"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

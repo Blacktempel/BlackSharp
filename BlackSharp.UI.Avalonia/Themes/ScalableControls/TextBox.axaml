@@ -1,0 +1,25 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type TextBox}"
+                  TargetType="TextBox"
+                  BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 10,6,6,5}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type SelectableTextBlock}"
+                  TargetType="SelectableTextBlock"
+                  BasedOn="{StaticResource {x:Type SelectableTextBlock}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

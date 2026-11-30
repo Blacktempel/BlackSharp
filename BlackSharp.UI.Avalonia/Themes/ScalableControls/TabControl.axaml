@@ -1,0 +1,80 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <!-- KeyboardSwitchingTabControl uses the TabControl style key. -->
+    <ControlTheme x:Key="{x:Type TabControl}"
+                  TargetType="TabControl"
+                  BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 12,0}"/>
+
+        <Style Selector="^[TabStripPlacement=Top] /template/ ItemsPresenter#PART_ItemsPresenter">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,0,2}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TabItem}"
+                  TargetType="TabItem"
+                  BasedOn="{StaticResource {x:Type TabItem}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 12,0}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^[TabStripPlacement=Left] /template/ Border#PART_SelectedPipe">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,2,0}"/>
+        </Style>
+
+        <Style Selector="^[TabStripPlacement=Top] /template/ Border#PART_SelectedPipe, ^[TabStripPlacement=Bottom] /template/ Border#PART_SelectedPipe">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,0,2}"/>
+        </Style>
+
+        <Style Selector="^[TabStripPlacement=Right] /template/ Border#PART_SelectedPipe">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 2,0,0,0}"/>
+        </Style>
+
+        <Style Selector="^[TabStripPlacement=Left] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 8,0,0,0}"/>
+        </Style>
+
+        <Style Selector="^[TabStripPlacement=Right] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,8,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TabStrip}"
+                  TargetType="TabStrip"
+                  BasedOn="{StaticResource {x:Type TabStrip}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TabStripItem}"
+                  TargetType="TabStripItem"
+                  BasedOn="{StaticResource {x:Type TabStripItem}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 12,0}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^:selected /template/ Border#PART_SelectedPipe">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,0,2}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

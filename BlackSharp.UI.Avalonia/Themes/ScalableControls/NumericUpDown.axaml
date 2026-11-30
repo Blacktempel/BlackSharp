@@ -1,0 +1,33 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type NumericUpDown}"
+                  TargetType="NumericUpDown"
+                  BasedOn="{StaticResource {x:Type NumericUpDown}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=10, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 6,2}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+        <!-- Set the spinner's and editor's minimum heights to zero. -->
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ButtonSpinner#PART_Spinner">
+            <Setter Property="Foreground" Value="{TemplateBinding Foreground}"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ TextBox#PART_TextBox">
+            <Setter Property="FontFamily" Value="{TemplateBinding FontFamily}"/>
+            <Setter Property="FontSize" Value="{TemplateBinding FontSize}"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

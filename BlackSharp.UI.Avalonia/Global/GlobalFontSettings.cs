@@ -6,14 +6,15 @@ using BlackSharp.MVVM.ComponentModel;
 namespace BlackSharp.UI.Avalonia.Global
 {
     /// <summary>
-    /// Supplies observable font settings for applications that enable the global font themes.
+    /// Stores observable font preferences.
     /// </summary>
     public sealed class GlobalFontSettings : ViewModelBase
     {
         #region Constructor
 
         /// <summary>
-        /// Initializes the shared font settings.
+        /// Creates the settings with the font manager's default family.
+        /// The initial size is <see cref="DefaultFontSize"/>.
         /// </summary>
         private GlobalFontSettings()
         {
@@ -24,6 +25,11 @@ namespace BlackSharp.UI.Avalonia.Global
         #region Fields
 
         /// <summary>
+        /// The default font size in device-independent pixels.
+        /// </summary>
+        public const double DefaultFontSize = 12.0;
+
+        /// <summary>
         /// Stores the selected font family.
         /// </summary>
         private FontFamily _fontFamily = FontManager.Current.DefaultFontFamily;
@@ -31,7 +37,7 @@ namespace BlackSharp.UI.Avalonia.Global
         /// <summary>
         /// Stores the selected font size in device-independent pixels.
         /// </summary>
-        private double _fontSize = 12.0;
+        private double _fontSize = DefaultFontSize;
 
         #endregion
 
@@ -43,8 +49,9 @@ namespace BlackSharp.UI.Avalonia.Global
         public static GlobalFontSettings Current { get; } = new();
 
         /// <summary>
-        /// Gets or sets the font family applied by the optional global font themes.
+        /// Gets or sets the selected font family.
         /// </summary>
+        /// <remarks>A null value selects the font manager's default family.</remarks>
         public FontFamily FontFamily
         {
             get => _fontFamily;
@@ -52,12 +59,13 @@ namespace BlackSharp.UI.Avalonia.Global
         }
 
         /// <summary>
-        /// Gets or sets the font size applied by the optional global font themes.
+        /// Gets or sets the selected font size in device-independent pixels.
         /// </summary>
+        /// <remarks>Values that are not greater than zero use <see cref="DefaultFontSize"/>.</remarks>
         public double FontSize
         {
             get => _fontSize;
-            set => SetField(ref _fontSize, value > 0.0 ? value : 12.0);
+            set => SetField(ref _fontSize, value > 0.0 ? value : DefaultFontSize);
         }
 
         #endregion
@@ -65,10 +73,10 @@ namespace BlackSharp.UI.Avalonia.Global
         #region Public
 
         /// <summary>
-        /// Resolves an installed font family by name or returns the system default.
+        /// Looks up an installed font family by case-insensitive name.
         /// </summary>
-        /// <param name="name">The installed family name.</param>
-        /// <returns>The matching family or the system default.</returns>
+        /// <param name="name">The family name. A blank or null name selects the default family.</param>
+        /// <returns>The matching family, or the font manager's default family if no match is found.</returns>
         public static FontFamily ResolveFontFamily(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -82,9 +90,9 @@ namespace BlackSharp.UI.Avalonia.Global
         }
 
         /// <summary>
-        /// Returns the installed font-family names in display order.
+        /// Sorts the installed font-family names using the current culture. The comparison ignores case.
         /// </summary>
-        /// <returns>The installed family names.</returns>
+        /// <returns>The sorted font-family names.</returns>
         public static IReadOnlyList<string> GetSystemFontFamilies()
         {
             return FontManager.Current.SystemFonts

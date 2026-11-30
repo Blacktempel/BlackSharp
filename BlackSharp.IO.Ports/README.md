@@ -1,63 +1,85 @@
-﻿# BlackSharp.IO.Ports
+﻿<h1 align="center">BlackSharp.IO.Ports</h1>
 
-Cross-platform serial-port and raw USB-device access for Windows and Linux.
+<p align="center">
+    <img src="https://raw.githubusercontent.com/Blacktempel/BlackSharp/master/Assets/BlackSharpFull.png" width="128" height="128" alt="BlackSharp.IO.Ports logo"/>
+</p>
 
-The serial-port API intentionally does **not** wrap `System.IO.Ports.SerialPort`.
+[![NuGet](https://img.shields.io/nuget/v/BlackSharp.IO.Ports?label=NuGet)](https://www.nuget.org/packages/BlackSharp.IO.Ports/)
+[![NuGet downloads](https://img.shields.io/nuget/dt/BlackSharp.IO.Ports?label=Downloads)](https://www.nuget.org/packages/BlackSharp.IO.Ports/)
+[![.NET Framework](https://img.shields.io/badge/Framework-4.7.2%20%7C%204.8.1-512BD4?logo=dotnet&logoColor=white&labelColor=555555)](#supported-net-versions)
+[![.NET](https://img.shields.io/badge/8%20%7C%209%20%7C%2010%20%7C%2011-912BD4?logo=dotnet&logoColor=white&labelColor=555555)](#supported-net-versions)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Blacktempel)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-003087?logo=paypal&logoColor=white)](https://paypal.me/Blacktempel)
+[![License](https://img.shields.io/badge/License-MPL--2.0-FF7518)](https://github.com/Blacktempel/BlackSharp/blob/master/LICENSE)
 
-## Supported
+`BlackSharp.IO.Ports` provides native serial-port and raw USB-device access.
+Its serial-port API uses the underlying operating system directly.
 
-- Windows COM ports through Win32 `CreateFile(FILE_FLAG_OVERLAPPED)`, `SetCommState`, overlapped `ReadFile`/`WriteFile`, `CancelIoEx`, `CloseHandle`
-- Linux serial devices through libc/POSIX `open`, `termios`, `poll`, `read`, `write`, `tcflush`, `close`
-- USB serial device discovery through the Windows registry and Linux sysfs
-- Baud rate, data bits, parity, stop bits
-- None / XOnXOff / RTS-CTS / RTS-CTS + XOnXOff handshake
-- DTR/RTS control
-- Read/write timeouts
-- Close with caller-side timeout
-- Raw USB access through Win32 device handles and libusb
-- Filtered Linux USB-device discovery by vendor and product ID
-- Configurable libusb interface, bulk endpoints and kernel-driver detachment
-- Cross-platform `USBDeviceStream` read/write API
+## Features
+
+- USB serial device discovery
+- Configurable baud rate, data bits, parity and stop bits
+- No flow control, XON/XOFF, RTS/CTS or combined XON/XOFF and RTS/CTS
+- DTR/RTS control, buffer purge, read/write timeouts and close waits
+- Raw USB reads and writes through `USBDeviceStream` on supported platforms
+- Linux USB discovery with optional vendor and product ID filtering
+- Configurable libusb interfaces, bulk endpoints and kernel-driver detachment
 - libusb control transfers and endpoint halt recovery
 - Optional Windows read IOCTL mapping for driver-backed USB devices
 
-## Not implemented
+## Supported .NET versions
 
-- `DataReceived` event
-- `BaseStream`
-- modem/pin change events
-- macOS serial backend
-- macOS raw USB backend
-- arbitrary Linux custom baud through `termios2`/`BOTHER`
+| .NET version | Support |
+| --- | --- |
+| .NET Framework 4.7.2 | ✅ |
+| .NET Framework 4.8.1 | ✅ |
+| .NET Standard 2.0 | ✅ |
+| .NET 8 | ✅ |
+| .NET 9 | ✅ |
+| .NET 10 | ✅ |
+| .NET 11 | ✅ |
 
-## Important close semantics
+## NuGet
 
-`TryClose(timeout)` returns `false` when the native close path did not complete in time.
-In that case the native close continues on the current close worker and the caller is not blocked.
+```shell
+dotnet add package BlackSharp.IO.Ports
+```
 
-After `false`, discard the `SerialPort` instance.
-The OS/device may still keep the real port handle busy until the stuck close returns or the process exits.
-The close worker is then abandoned and a fresh worker is created for future close requests. Pending close requests that were still waiting behind the stuck one are moved to the fresh worker. This avoids both the single-worker deadlock pattern and the unnecessary thread-per-close pattern, but a permanently blocked kernel driver can still leave one abandoned background thread behind until process exit.
+## Supported platforms
 
-For a hard guarantee that the OS handle is gone even if a USB driver blocks forever, please use process isolation around the serial access.
+| Operating system | Support | Serial | Raw USB |
+| --- | --- | --- | --- |
+| Windows | ✅ | Win32 COM port handles with overlapped I/O | Native driver-backed device handles |
+| Linux | ✅ | POSIX I/O with `termios` | libusb |
+| Other | ❌ | Not implemented | Not implemented |
 
-## Serial example
+Linux raw USB access requires `libusb-1.0.so.0` and operating-system permissions
+for the target device. On Windows, supply the native device path from a
+device-specific enumerator to `USBDeviceInfo`. `USBDeviceStream.GetDevices()`
+enumerates raw USB devices on Linux only.
+
+## Usage
+
+### Serial port
+
+Replace `COM12` with the target port. Linux accepts a full path such as
+`/dev/ttyUSB0` or a short name such as `ttyUSB0`.
 
 ```csharp
 using BlackSharp.IO.Ports;
 
 using var port = new SerialPort("COM12")
 {
-    BaudRate = 115200,
-    DataBits = 8,
-    Parity = Parity.None,
-    StopBits = StopBits.One,
-    Handshake = Handshake.None,
-    ReadTimeout = 500,
+    BaudRate     = 115200,
+    DataBits     = 8,
+    Parity       = Parity.None,
+    StopBits     = StopBits.One,
+    Handshake    = Handshake.None,
+    ReadTimeout  = 500,
     WriteTimeout = 500,
     CloseTimeout = TimeSpan.FromMilliseconds(500),
-    DtrEnable = false,
-    RtsEnable = false,
+    DtrEnable    = false,
+    RtsEnable    = false,
 };
 
 port.Open();
@@ -66,37 +88,59 @@ port.Write(new byte[] { 0x01, 0x02, 0x03 });
 var buffer = new byte[256];
 int read = port.Read(buffer, 0, buffer.Length);
 
+Console.WriteLine($"Received {read} bytes.");
+
 bool closed = port.TryClose(TimeSpan.FromMilliseconds(500));
+
 if (!closed)
 {
-    // Skip this update and discard this instance.
+    Console.WriteLine("The port is still closing in the background.");
 }
 ```
 
-Linux port names can be full paths (`/dev/ttyUSB0`) or short names (`ttyUSB0`).
+### Raw USB on Linux
 
-## Linux raw USB example
+Replace the example IDs, interface, endpoints and request byte with the values
+for your device.
 
 ```csharp
-var devices = USBDeviceStream.GetDevices((vendorID, productID) => vendorID == 0x1234 && productID == 0x5678);
+using BlackSharp.IO.Ports;
+
+var devices = USBDeviceStream.GetDevices(
+    (vendorID, productID) => vendorID == 0x1234 && productID == 0x5678);
 
 var options = new USBDeviceStreamOptions
 {
     InterfaceNumber = 0,
-    ReadEndpoint = 0x81,
-    WriteEndpoint = 0x01,
+    ReadEndpoint    = 0x81,
+    WriteEndpoint   = 0x01,
 };
 
 using var stream = USBDeviceStream.Open(devices.FirstOrDefault(), options);
 
-if (stream != null)
+if (stream != null && stream.Write(new byte[] { 0x01 }, 500, out int bytesWritten))
 {
-    stream.Write(new byte[] { 0x01 }, 500, out _);
-
     var response = new byte[64];
-    stream.Read(response, 500, out var bytesRead);
+
+    if (stream.Read(response, 500, out int bytesRead))
+    {
+        Console.WriteLine($"Sent {bytesWritten} bytes and received {bytesRead} bytes.");
+    }
 }
 ```
 
-Linux raw USB access requires the `libusb-1.0.so.0` shared library and operating-system permissions for the target device.
-On Windows, construct `USBDeviceInfo` with the native device path supplied by the device-specific enumerator. The same `USBDeviceStream` read/write API is then used; driver-backed devices can map reads to an IOCTL through `WindowsReadControlCode`.
+### Serial port close timeouts
+
+`TryClose(timeout)` returns `false` if the native close path does not finish
+within the specified timeout. Discard that `SerialPort` instance. The close
+request stays in the background, so the OS may still hold the port until the
+request finishes or the process exits.
+
+The close worker rotates after a timeout. Requests still queued on the old
+worker move to the new worker. A permanently blocked native operation can
+leave the old background thread running until process exit.
+
+## Support and license
+
+Report issues in the [BlackSharp issue tracker](https://github.com/Blacktempel/BlackSharp/issues).
+Licensed under the [Mozilla Public License 2.0](https://github.com/Blacktempel/BlackSharp/blob/master/LICENSE).

@@ -1,0 +1,39 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- This dictionary merges the global font bindings with Fluent control metrics.
+         Include it after Themes.axaml. Use FluentTheme as the base theme. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Themes/GlobalFontThemes.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/AutoCompleteBox.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/BusyPanel.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/Button.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/Calendar.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/CheckBox.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/ComboBox.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/CommandAndNotification.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/DateTimePicker.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/DecoratedWindow.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/Expander.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/GridSplitter.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/HeaderedContentControl.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/ListBox.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/Menu.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/NavigationPages.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/NumericUpDown.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/PipsPager.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/PopupPresenters.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/ProgressBar.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/RefreshVisualizer.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/ScrollBar.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/Slider.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/TabControl.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/TableView.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/TextBox.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/TreeView.axaml"/>
+        <ResourceInclude Source="/Themes/ScalableControls/UtilityControls.axaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

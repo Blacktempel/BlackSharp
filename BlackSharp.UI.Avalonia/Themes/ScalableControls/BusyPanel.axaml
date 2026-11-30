@@ -1,0 +1,37 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global"
+                    xmlns:controls="using:BlackSharp.UI.Avalonia.Controls">
+
+    <!-- The shared BusyPanel style supplies the template.
+         This theme scales selected template metrics. The original width limits are unchanged. -->
+    <ControlTheme x:Key="{x:Type controls:BusyPanel}" TargetType="controls:BusyPanel">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Grid > Grid > Border">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 24}"/>
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 24}"/>
+            <Setter Property="CornerRadius" Value="{data:ScaledControlCornerRadius 14}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Grid">
+            <Setter Property="(data:ScaledControlLayout.FirstColumnWidth)" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Grid > Border">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=4.333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="CornerRadius" Value="{data:ScaledControlCornerRadius 2}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Grid > StackPanel">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 18,0,0,0}"/>
+            <Setter Property="Spacing" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Grid > StackPanel > TextBlock">
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border > Grid > StackPanel > ProgressBar">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,148 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type CommandBar}"
+                  TargetType="CommandBar"
+                  BasedOn="{StaticResource {x:Type CommandBar}}">
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 4,0}"/>
+        <Setter Property="ItemWidthBottom" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.833333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="ItemWidthRight" Value="{data:ScaleFontBinding Path=FontSize, Factor=8.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="ItemWidthCollapsed" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_OverflowButton">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 12,0}"/>
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_OverflowButton > PathIcon">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Popup#PART_OverflowPopup > Border">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=13.333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 4}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CommandBarButton}"
+                  TargetType="CommandBarButton"
+                  BasedOn="{StaticResource {x:Type CommandBarButton}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,4}"/>
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsCompact=True][IsInOverflow=False]">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[LabelPosition=Right]">
+            <Setter Property="Width" Value="NaN"/>
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=True]">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=False] /template/ StackPanel#PART_LayoutRoot">
+            <Setter Property="Spacing" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock#PART_Label">
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.9166666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=True] /template/ ContentPresenter#PART_IconPresenter">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 4,0,10,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CommandBarToggleButton}"
+                  TargetType="CommandBarToggleButton"
+                  BasedOn="{StaticResource {x:Type CommandBarToggleButton}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,4}"/>
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsCompact=True][IsInOverflow=False]">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[LabelPosition=Right]">
+            <Setter Property="Width" Value="NaN"/>
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=True]">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=False] /template/ StackPanel#PART_LayoutRoot">
+            <Setter Property="Spacing" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock#PART_Label">
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.9166666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsInOverflow=True] /template/ ContentPresenter#PART_IconPresenter">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 4,0,10,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CommandBarSeparator}"
+                  TargetType="CommandBarSeparator"
+                  BasedOn="{StaticResource {x:Type CommandBarSeparator}}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Margin" Value="{data:ScaledControlThickness 8,4}"/>
+        <Style Selector="^[IsInOverflow=True]">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 4}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type NotificationCard}"
+                  TargetType="NotificationCard"
+                  BasedOn="{StaticResource {x:Type NotificationCard}}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=29.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ LayoutTransformControl#PART_LayoutTransformControl > Border">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 5,5,5,10}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Panel#PART_HeaderBar">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type WindowNotificationManager}"
+                  TargetType="WindowNotificationManager"
+                  BasedOn="{StaticResource {x:Type WindowNotificationManager}}">
+        <!-- Replace the template with a PART_Items panel using scaled notification content.
+             Inherit Fluent's placement styles from the base theme. -->
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ReversibleStackPanel Name="PART_Items">
+                    <ReversibleStackPanel.DataTemplates>
+                        <DataTemplate DataType="INotification">
+                            <StackPanel Margin="{data:ScaledControlThickness 12}"
+                                        Spacing="{data:ScaleFontBinding Path=FontSize, Factor=0.6666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                        TextElement.Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+                                <TextBlock Text="{Binding Title}" FontWeight="Medium"/>
+                                <TextBlock Text="{Binding Message}"
+                                           TextWrapping="Wrap"
+                                           MaxHeight="{data:ScaleFontBinding Path=FontSize, Factor=6.666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                           Margin="{data:ScaledControlThickness 0,0,12,0}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate DataType="x:String">
+                            <TextBlock Text="{Binding}"
+                                       Margin="{data:ScaledControlThickness 12}"
+                                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        </DataTemplate>
+                    </ReversibleStackPanel.DataTemplates>
+                </ReversibleStackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

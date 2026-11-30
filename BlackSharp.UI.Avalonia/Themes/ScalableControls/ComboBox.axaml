@@ -1,0 +1,44 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type ComboBox}"
+                  TargetType="ComboBox"
+                  BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxDropDownHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=42, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 12,5,0,7}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ DataValidationErrors > Grid">
+            <Setter Property="(data:ScaledControlLayout.LastColumnWidth)" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#Background">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=5.333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#DropDownOverlay">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Width" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,10,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ComboBoxItem}"
+                  TargetType="ComboBoxItem"
+                  BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 11,5,11,7}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

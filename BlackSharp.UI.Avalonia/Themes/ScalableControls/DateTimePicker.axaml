@@ -1,0 +1,102 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type DatePicker}"
+                  TargetType="DatePicker"
+                  BasedOn="{StaticResource {x:Type DatePicker}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=24.666666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=38, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock#PART_DayTextBlock, ^[IsVisible=True] /template/ TextBlock#PART_YearTextBlock">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 0,3,0,6}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock#PART_MonthTextBlock">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 9,3,0,6}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#PART_FirstSpacer, ^[IsVisible=True] /template/ Rectangle#PART_SecondSpacer">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TimePicker}"
+                  TargetType="TimePicker"
+                  BasedOn="{StaticResource {x:Type TimePicker}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=20.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=38, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 0,3,0,6}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#PART_FirstColumnDivider, ^[IsVisible=True] /template/ Rectangle#PART_SecondColumnDivider, ^[IsVisible=True] /template/ Rectangle#PART_ThirdColumnDivider">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <!-- Scale the date picker popup bounds, item heights, and highlight band. -->
+    <ControlTheme x:Key="{x:Type DatePickerPresenter}"
+                  TargetType="DatePickerPresenter"
+                  BasedOn="{StaticResource {x:Type DatePickerPresenter}}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=24.666666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=24.666666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=33.166666666666664, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ Border#Background">
+            <Setter Property="MaxHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=33.166666666666664, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ DateTimePickerPanel">
+            <Setter Property="ItemHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#HighlightRect">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#PART_FirstSpacer, ^[IsVisible=True] /template/ Rectangle#PART_SecondSpacer">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Grid#AcceptDismissGrid > Rectangle">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_AcceptButton, ^[IsVisible=True] /template/ Button#PART_DismissButton">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.4166666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_AcceptButton > Path, ^[IsVisible=True] /template/ Button#PART_DismissButton > Path">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="StrokeThickness" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.0625, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TimePickerPresenter}"
+                  TargetType="TimePickerPresenter"
+                  BasedOn="{StaticResource {x:Type TimePickerPresenter}}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=20.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=20.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=33.166666666666664, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ Border#Background">
+            <Setter Property="MaxHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=33.166666666666664, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ DateTimePickerPanel">
+            <Setter Property="ItemHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#HighlightRect">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Rectangle#PART_FirstSpacer, ^[IsVisible=True] /template/ Rectangle#PART_SecondSpacer, ^[IsVisible=True] /template/ Rectangle#PART_ThirdSpacer">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Grid#AcceptDismissGrid > Rectangle">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.08333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_AcceptButton, ^[IsVisible=True] /template/ Button#PART_DismissButton">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.4166666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_AcceptButton > Path, ^[IsVisible=True] /template/ Button#PART_DismissButton > Path">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="StrokeThickness" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.0625, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

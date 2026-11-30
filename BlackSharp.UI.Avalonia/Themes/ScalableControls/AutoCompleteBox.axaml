@@ -1,0 +1,21 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type AutoCompleteBox}"
+                  TargetType="AutoCompleteBox"
+                  BasedOn="{StaticResource {x:Type AutoCompleteBox}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 10,6,6,5}"/>
+        <Setter Property="MaxDropDownHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=31.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ Border#PART_SuggestionsContainer">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 0,2,0,2}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ ListBox#PART_SelectingItemsControl">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness -1,0,-1,0}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

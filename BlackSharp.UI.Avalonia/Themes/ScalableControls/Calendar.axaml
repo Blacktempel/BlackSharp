@@ -1,0 +1,99 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type Calendar}"
+                  TargetType="Calendar"
+                  BasedOn="{StaticResource {x:Type Calendar}}">
+        <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CalendarButton}"
+                  TargetType="CalendarButton"
+                  BasedOn="{StaticResource {x:Type CalendarButton}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Margin" Value="{data:ScaledControlThickness 1}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CalendarDayButton}"
+                  TargetType="CalendarDayButton"
+                  BasedOn="{StaticResource {x:Type CalendarDayButton}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Margin" Value="{data:ScaledControlThickness 1}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CalendarItem}"
+                  TargetType="CalendarItem"
+                  BasedOn="{StaticResource {x:Type CalendarItem}}">
+        <Setter Property="DayTitleTemplate">
+            <Template x:DataType="x:String">
+                <TextBlock Text="{Binding}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            </Template>
+        </Setter>
+
+        <!-- Scale the outer grid's minimum width.
+             Use the same scaled minimum height for the month and year grids. -->
+        <Style Selector="^[IsVisible=True] /template/ Border > Grid">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=24.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="data:ScaledControlLayout.FirstRowHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Grid#PART_MonthView, ^[IsVisible=True] /template/ Grid#PART_YearView">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=24.166666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Grid#PART_MonthView">
+            <Setter Property="data:ScaledControlLayout.FirstRowHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.1666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Border#BackgroundLayer">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,38,0,0}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_HeaderButton">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 12,0,0,0}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_PreviousButton > Path, ^[IsVisible=True] /template/ Button#PART_NextButton > Path">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.75, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="StrokeThickness" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.125, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Stretch" Value="Fill"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledCalendarDatePickerButtonTheme"
+                  TargetType="Button"
+                  BasedOn="{StaticResource FluentCalendarDatePickerButton}">
+        <Setter Property="Margin" Value="{data:ScaledControlThickness 2,0,4,0}"/>
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Style Selector="^[IsVisible=True] /template/ Grid">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Border#Background, ^[IsVisible=True] /template/ TextBlock">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,-1,0,0}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ TextBlock">
+            <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Ellipse">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.25, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CalendarDatePicker}"
+                  TargetType="CalendarDatePicker"
+                  BasedOn="{StaticResource {x:Type CalendarDatePicker}}">
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 4}"/>
+        <Style Selector="^[IsVisible=True] /template/ Button#PART_Button">
+            <Setter Property="Theme" Value="{StaticResource ScaledCalendarDatePickerButtonTheme}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

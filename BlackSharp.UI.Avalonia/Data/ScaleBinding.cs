@@ -7,14 +7,14 @@ using BlackSharp.UI.Avalonia.Converter;
 namespace BlackSharp.UI.Avalonia.Data
 {
     /// <summary>
-    /// Binding which scales to given <see cref="Factor"/>.
+    /// Configures a binding that multiplies numeric values by <see cref="Factor"/>.
     /// </summary>
     public class ScaleBinding : ReflectionBinding
     {
         #region Constructor
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ScaleBinding"/> class.
+        /// Creates a numeric binding with a multiplier of one.
         /// </summary>
         public ScaleBinding()
             : base()
@@ -24,10 +24,10 @@ namespace BlackSharp.UI.Avalonia.Data
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ScaleBinding"/> class.
+        /// Creates a numeric binding for a source path with a multiplier of one.
         /// </summary>
-        /// <param name="path">The binding path.</param>
-        /// <param name="mode">The binding mode.</param>
+        /// <param name="path">The source property path for the underlying binding.</param>
+        /// <param name="mode">The mode assigned to the binding.</param>
         public ScaleBinding(string path, BindingMode mode = BindingMode.Default)
             : base(path)
         {
@@ -40,6 +40,9 @@ namespace BlackSharp.UI.Avalonia.Data
 
         #region Fields
 
+        /// <summary>
+        /// Stores the converter for numeric binding values.
+        /// </summary>
         DoubleMultiplyConverter _Converter = new();
 
         #endregion
@@ -47,20 +50,31 @@ namespace BlackSharp.UI.Avalonia.Data
         #region Properties
 
         /// <summary>
-        /// Gets or sets the scale factor.
+        /// Gets or sets the multiplier for numeric binding values.
         /// </summary>
+        /// <remarks>
+        /// The default is one. A negative factor reverses the sign of the value.
+        /// </remarks>
+        /// <exception cref="ArgumentOutOfRangeException">The assigned factor is zero or non-finite.</exception>
         public double Factor
         {
             get { return (double)ConverterParameter; }
             set
             {
-                if (value <= 0)
-                    throw new ArgumentOutOfRangeException($"{nameof(Factor)} must be greater than zero (received: {value}).");
+                if (value == 0.0 || !double.IsFinite(value))
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value), value, "The scale factor must be finite and nonzero.");
+                }
+
                 ConverterParameter = value;
             }
         }
 
-        /// <inheritdoc cref="ReflectionBinding.Converter"/>
+        /// <summary>
+        /// Gets the converter that applies the numeric multiplier.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">The property setter is called.</exception>
         public new IValueConverter Converter
         {
             get { return _Converter; }
@@ -75,14 +89,10 @@ namespace BlackSharp.UI.Avalonia.Data
         #region Public
 
         /// <summary>
-        /// Provides this binding instance when the binding is used as an Avalonia XAML markup extension.
+        /// Returns this binding as the markup value.
         /// </summary>
-        /// <param name="serviceProvider">
-        /// The XAML service provider supplied by Avalonia.
-        /// </param>
-        /// <returns>
-        /// The current <see cref="ScaleBinding"/> instance.
-        /// </returns>
+        /// <param name="serviceProvider">The unused XAML service provider.</param>
+        /// <returns>This binding instance.</returns>
         public object ProvideValue(IServiceProvider serviceProvider)
         {
             return this;

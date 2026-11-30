@@ -67,12 +67,22 @@ namespace BlackSharp.UI.Avalonia.Global
 
         #region GlobalFontSize
 
+        /// <summary>
+        /// Stores the lock used for font-size access.
+        /// </summary>
         static object _LockObject_GFS = new object();
-        static double _GlobalFontSize = 12;
 
         /// <summary>
-        /// Gets or sets the global font size.
+        /// Stores the font size used by the generated styles, in device-independent pixels.
         /// </summary>
+        static double _GlobalFontSize = GlobalFontSettings.DefaultFontSize;
+
+        /// <summary>
+        /// Gets or sets the font size used by the generated global styles, in device-independent pixels.
+        /// </summary>
+        /// <remarks>
+        /// A changed value updates the application styles. The setter then raises <see cref="StaticPropertyChanged"/>.
+        /// </remarks>
         public static double GlobalFontSize
         {
             get
@@ -102,17 +112,20 @@ namespace BlackSharp.UI.Avalonia.Global
 
         #region Private
 
+        /// <summary>
+        /// Updates the application styles for the stored font settings.
+        /// </summary>
         static void UpdateGlobalResources()
         {
             var styles = Application.Current.Styles;
 
-            //Remove old styles
+            // Remove each recorded font style from the active application styles.
             foreach (var style in _Styles)
             {
                 styles.Remove(style);
             }
 
-            //Create new styles
+            // Record the font styles for templated controls and text blocks.
             _Styles.AddRange
             ([
                 new Style(s => s.OfType<TemplatedControl>())

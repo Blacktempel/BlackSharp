@@ -1,0 +1,38 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type ScrollBar}"
+                  TargetType="ScrollBar"
+                  BasedOn="{StaticResource {x:Type ScrollBar}}">
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <!-- Scale the thumb thickness and minimum length for each orientation. -->
+        <Style Selector="^:vertical /template/ Thumb">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:horizontal /template/ Thumb">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:vertical /template/ RepeatButton#PART_LineUpButton, ^:vertical /template/ RepeatButton#PART_LineDownButton">
+            <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:horizontal /template/ RepeatButton#PART_LineUpButton, ^:horizontal /template/ RepeatButton#PART_LineDownButton">
+            <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ PathIcon, ^:horizontal /template/ PathIcon">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.6666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.6666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

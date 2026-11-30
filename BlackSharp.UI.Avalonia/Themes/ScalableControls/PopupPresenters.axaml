@@ -1,0 +1,59 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type ContextMenu}"
+                  TargetType="ContextMenu"
+                  BasedOn="{StaticResource {x:Type ContextMenu}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=38, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter[IsVisible=True]">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,4}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type FlyoutPresenter}"
+                  TargetType="FlyoutPresenter"
+                  BasedOn="{StaticResource {x:Type FlyoutPresenter}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 12,11,12,12}"/>
+        <Setter Property="MinWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=8, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=38, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=63.166666666666664, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type MenuFlyoutPresenter}"
+                  TargetType="MenuFlyoutPresenter"
+                  BasedOn="{StaticResource {x:Type MenuFlyoutPresenter}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=38, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter[IsVisible=True]">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,4}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ToolTip}"
+                  TargetType="ToolTip"
+                  BasedOn="{StaticResource {x:Type ToolTip}}">
+        <Setter Property="FontFamily"
+                Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,5,8,7}"/>
+        <Setter Property="MaxWidth" Value="{data:ScaleFontBinding Path=FontSize, Factor=26.666666666666668, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

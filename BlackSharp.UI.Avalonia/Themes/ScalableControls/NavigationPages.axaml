@@ -1,0 +1,68 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type DrawerPage}"
+                  TargetType="DrawerPage"
+                  BasedOn="{StaticResource {x:Type DrawerPage}}">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#PART_TopBar, ^:not(.fixed-template-metrics) /template/ Border#PART_BottomBar">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 5}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_TitlePresenter, ^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_BottomTitlePresenter">
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 8,0,0,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type NavigationPage}"
+                  TargetType="NavigationPage"
+                  BasedOn="{StaticResource {x:Type NavigationPage}}">
+        <Setter Property="BarHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Button#PART_BackButton">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 8,0}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Path#PART_BackButtonDefaultIcon">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_Header">
+            <Setter Property="FontSize" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,12,0}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledTabbedPageTabItemTheme"
+                  TargetType="TabItem"
+                  BasedOn="{StaticResource TabbedPageTabItemTheme}">
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=4, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,4}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ StackPanel#PART_HeaderPanel">
+            <Setter Property="Spacing" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_IconPresenter">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[TabStripPlacement=Top] /template/ ContentPresenter#PART_SelectedPipe, ^[TabStripPlacement=Bottom] /template/ ContentPresenter#PART_SelectedPipe">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.16666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TabbedPage}"
+                  TargetType="TabbedPage"
+                  BasedOn="{StaticResource {x:Type TabbedPage}}">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ TabControl#PART_TabControl">
+            <Setter Property="ItemContainerTheme" Value="{StaticResource ScaledTabbedPageTabItemTheme}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,32 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.UI.Avalonia.Demo.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:global="clr-namespace:BlackSharp.UI.Avalonia.Global;assembly=BlackSharp.UI.Avalonia"
+        xmlns:metrics="clr-namespace:BlackSharp.UI.Avalonia.Data;assembly=BlackSharp.UI.Avalonia"
+        xmlns:vm="using:BlackSharp.UI.Avalonia.Demo.ViewModels"
+        mc:Ignorable="d"
+        x:DataType="vm:MainWindowViewModel"
+        d:DataContext="{x:Static vm:MainWindowViewModel.DesignInstance}"
+        Title="BlackSharp UI Demo"
+        Width="620" Height="400"
+        MinWidth="400" MinHeight="260"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="12">
+            <TextBlock FontSize="{metrics:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static global:GlobalFontSettings.Current}}"
+                       FontWeight="SemiBold"
+                       Text="BlackSharp UI Demo"
+                       TextWrapping="Wrap"/>
+            <TextBlock Text="Choose a demo to explore the shared controls."
+                       TextWrapping="Wrap"/>
+
+            <Button x:Name="OpenSettingsButton"
+                    Command="{Binding OpenSettingsCommand}"
+                    Content="Settings layout"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

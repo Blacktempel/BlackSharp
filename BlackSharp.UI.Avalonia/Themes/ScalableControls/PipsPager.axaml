@@ -1,0 +1,62 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="ScaledPipsPagerNavigationButtonTheme"
+                  TargetType="Button"
+                  BasedOn="{StaticResource PipsPagerNavigationButtonTheme}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScaledPipsPagerItemTheme"
+                  TargetType="ListBoxItem"
+                  BasedOn="{StaticResource PipsPagerItemTheme}">
+        <Setter Property="Width" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <!-- Scale the pip dimensions for the normal, pointer-over, pressed, and selected states. -->
+        <Style Selector="^[IsVisible=True] /template/ Ellipse#PipBackground">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ Ellipse#Pip">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Ellipse#Pip">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Ellipse#Pip">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.3333333333333333, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^:selected /template/ Ellipse#Pip">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type PipsPager}"
+                  TargetType="PipsPager"
+                  BasedOn="{StaticResource {x:Type PipsPager}}">
+        <Setter Property="PreviousButtonTheme" Value="{StaticResource ScaledPipsPagerNavigationButtonTheme}"/>
+        <Setter Property="NextButtonTheme" Value="{StaticResource ScaledPipsPagerNavigationButtonTheme}"/>
+        <Style Selector="^[IsVisible=True] /template/ ListBox#PART_PipsPagerList">
+            <Setter Property="ItemContainerTheme" Value="{StaticResource ScaledPipsPagerItemTheme}"/>
+        </Style>
+        <Style Selector="^:vertical /template/ ListBox#PART_PipsPagerList ListBoxItem">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+        <Style Selector="^[IsVisible=True] /template/ PathIcon#PreviousButtonIcon, ^[IsVisible=True] /template/ PathIcon#NextButtonIcon">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

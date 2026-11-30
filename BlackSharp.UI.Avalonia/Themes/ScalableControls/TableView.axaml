@@ -1,0 +1,47 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="ScaledTableViewScrollViewerTheme"
+                  TargetType="ScrollViewer"
+                  BasedOn="{StaticResource TableViewScrollViewerTheme}">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ DockPanel#ContentPanel > Border">
+            <Setter Property="Padding" Value="{data:ScaledControlThickness 6,9,6,12}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TableView}"
+                  TargetType="TableView"
+                  BasedOn="{StaticResource {x:Type TableView}}">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ScrollViewer#PART_ScrollViewer">
+            <Setter Property="Theme" Value="{StaticResource ScaledTableViewScrollViewerTheme}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TableViewCell}"
+                  TargetType="TableViewCell"
+                  BasedOn="{StaticResource {x:Type TableViewCell}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 6,0}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TableViewColumnHeader}"
+                  TargetType="TableViewColumnHeader"
+                  BasedOn="{StaticResource {x:Type TableViewColumnHeader}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 6,0}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Thumb#PART_Resizer">
+            <Setter Property="Width" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,-9,-6,-12}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TableViewRow}"
+                  TargetType="TableViewRow"
+                  BasedOn="{StaticResource {x:Type TableViewRow}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 6,9,6,12}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

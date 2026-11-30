@@ -1,0 +1,100 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <ControlTheme x:Key="{x:Type CheckBox}"
+                  TargetType="CheckBox"
+                  BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="MinHeight" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,0,0,0}"/>
+
+        <!-- Scale the checkbox indicator and its grid column together. -->
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Grid#RootGrid">
+            <Setter Property="(data:ScaledControlLayout.FirstColumnWidth)" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Grid#RootGrid > Grid">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#NormalRectangle">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type RadioButton}"
+                  TargetType="RadioButton"
+                  BasedOn="{StaticResource {x:Type RadioButton}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 8,0,0,0}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#RootBorder > Grid">
+            <Setter Property="(data:ScaledControlLayout.FirstColumnWidth)" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#RootBorder > Grid > Grid">
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=2.6666666666666665, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Ellipse#OuterEllipse, ^:not(.fixed-template-metrics) /template/ Ellipse#CheckOuterEllipse">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Ellipse#CheckGlyph">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.6666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.6666666666666666, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ToggleSwitch}"
+                  TargetType="ToggleSwitch"
+                  BasedOn="{StaticResource {x:Type ToggleSwitch}}">
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+
+        <!-- Scale the track to twice the width of the moving knob container. -->
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#OuterBorder, ^:not(.fixed-template-metrics) /template/ Border#SwitchKnobBounds">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=3.3333333333333335, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="CornerRadius" Value="{data:ScaledControlCornerRadius 10}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Canvas#PART_SwitchKnob, ^:not(.fixed-template-metrics) /template/ Grid#PART_MovingKnobs">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=1.6666666666666667, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Ellipse#SwitchKnobOn, ^:not(.fixed-template-metrics) /template/ Ellipse#SwitchKnobOff">
+            <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="Height" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.8333333333333334, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Grid > Grid:not(#SwitchAreaGrid)">
+            <Setter Property="(data:ScaledControlLayout.SecondColumnWidth)" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="(data:ScaledControlLayout.SecondColumnMaxWidth)" Value="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="(data:ScaledControlLayout.FirstRowHeight)" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+            <Setter Property="(data:ScaledControlLayout.LastRowHeight)" Value="{data:ScaleFontBinding Path=FontSize, Factor=0.5, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Grid#SwitchAreaGrid">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,5}"/>
+        </Style>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 0,0,0,6}"/>
+        </Style>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty">
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

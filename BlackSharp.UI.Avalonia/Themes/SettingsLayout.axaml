@@ -1,0 +1,163 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:BlackSharp.UI.Avalonia.Controls"
+                    xmlns:converters="using:Avalonia.Data.Converters"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data">
+
+    <ControlTheme x:Key="SettingsLayoutTabItemTheme"
+                  TargetType="TabItem"
+                  BasedOn="{StaticResource {x:Type TabItem}}">
+        <Setter Property="FontSize">
+            <data:ScaleFontBinding Path="FontSize"
+                                   Factor="1.5"
+                                   RelativeSource="{RelativeSource FindAncestor, AncestorType={x:Type controls:SettingsLayout}}"/>
+        </Setter>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </ControlTheme>
+
+    <!-- Use the neutral button palette for both category states. -->
+    <ControlTheme x:Key="SettingsCategoryToggleTheme"
+                  TargetType="ToggleButton"
+                  BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsLayoutCategoryItemTheme"
+                  TargetType="ListBoxItem"
+                  BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <Setter Property="Padding" Value="10,6"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SettingsLayout}"
+                  TargetType="controls:SettingsLayout"
+                  BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="Padding" Value="0,8,0,0"/>
+        <Setter Property="ItemContainerTheme" Value="{StaticResource SettingsLayoutTabItemTheme}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid RowDefinitions="*,Auto">
+                        <DockPanel>
+                            <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                                            DockPanel.Dock="{TemplateBinding TabStripPlacement}"/>
+                            <Panel ClipToBounds="True">
+                                <ContentPresenter x:Name="PART_SelectedContentHost2"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  IsVisible="False"/>
+                                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Panel>
+                        </DockPanel>
+
+                        <Border Grid.Row="1"
+                                Padding="12"
+                                BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                                BorderThickness="0,1,0,0">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="12">
+                                <ContentPresenter Content="{TemplateBinding FooterLeadingContent}"
+                                                  VerticalAlignment="Center"/>
+                                <ContentPresenter Grid.Column="1"
+                                                  Content="{TemplateBinding FooterStatusContent}"
+                                                  VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="2"
+                                            Orientation="Horizontal"
+                                            Spacing="8">
+                                    <Button x:Name="PART_SaveButton"
+                                            Content="{TemplateBinding SaveButtonContent}"
+                                            Command="{TemplateBinding SaveButtonCommand}"
+                                            CommandParameter="{TemplateBinding SaveButtonCommandParameter}"
+                                            IsDefault="{TemplateBinding IsSaveButtonDefault}"
+                                            IsVisible="{TemplateBinding SaveButtonContent, Converter={x:Static converters:ObjectConverters.IsNotNull}}"/>
+                                    <Button x:Name="PART_ApplyButton"
+                                            Content="{TemplateBinding ApplyButtonContent}"
+                                            Command="{TemplateBinding ApplyButtonCommand}"
+                                            CommandParameter="{TemplateBinding ApplyButtonCommandParameter}"
+                                            IsVisible="{TemplateBinding ApplyButtonContent, Converter={x:Static converters:ObjectConverters.IsNotNull}}"/>
+                                    <Button x:Name="PART_RevertButton"
+                                            Content="{TemplateBinding RevertButtonContent}"
+                                            Command="{TemplateBinding RevertButtonCommand}"
+                                            CommandParameter="{TemplateBinding RevertButtonCommandParameter}"
+                                            IsVisible="{TemplateBinding RevertButtonContent, Converter={x:Static converters:ObjectConverters.IsNotNull}}"/>
+                                    <Button x:Name="PART_CloseButton"
+                                            Content="{TemplateBinding CloseButtonContent}"
+                                            Command="{TemplateBinding CloseButtonCommand}"
+                                            CommandParameter="{TemplateBinding CloseButtonCommandParameter}"
+                                            IsCancel="{TemplateBinding IsCloseButtonCancel}"
+                                            IsVisible="{TemplateBinding CloseButtonContent, Converter={x:Static converters:ObjectConverters.IsNotNull}}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SettingsCategoryPanel}" TargetType="controls:SettingsCategoryPanel">
+        <!-- Resolve the category item theme dynamically. The optional scalable themes override this key. -->
+        <Setter Property="CategoryItemContainerTheme" Value="{DynamicResource SettingsLayoutCategoryItemTheme}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,Auto,*">
+                    <!-- Bind visibility to the expansion state. Keep the category selection on collapse. -->
+                    <ListBox x:Name="PART_CategoryList"
+                             Width="{TemplateBinding CategoryPaneWidth}"
+                             IsVisible="{TemplateBinding IsCategoryPaneExpanded}"
+                             ItemsSource="{TemplateBinding Categories}"
+                             SelectedItem="{TemplateBinding SelectedCategory, Mode=TwoWay}"
+                             ItemTemplate="{TemplateBinding CategoryTemplate}"
+                             ItemContainerTheme="{TemplateBinding CategoryItemContainerTheme}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+                    <ToggleButton x:Name="PART_CategoryToggle"
+                                  Grid.Column="1"
+                                  Theme="{StaticResource SettingsCategoryToggleTheme}"
+                                  IsChecked="{Binding IsCategoryPaneExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                  AutomationProperties.Name="{TemplateBinding CategoryToggleToolTip}"
+                                  ToolTip.Tip="{TemplateBinding CategoryToggleToolTip}">
+                        <Panel>
+                            <PathIcon Width="8"
+                                      Height="12"
+                                      Data="M 7,1 L 2,6 L 7,11"
+                                      IsVisible="{TemplateBinding IsCategoryPaneExpanded}"/>
+                            <PathIcon Width="8"
+                                      Height="12"
+                                      Data="M 2,1 L 7,6 L 2,11"
+                                      IsVisible="{Binding !IsCategoryPaneExpanded, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Panel>
+                    </ToggleButton>
+
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Grid.Column="2"
+                                      Background="{TemplateBinding Background}"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
