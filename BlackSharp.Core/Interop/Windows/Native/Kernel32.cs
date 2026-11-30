@@ -529,6 +529,17 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern bool SetupComm(IntPtr hFile, uint dwInQueue, uint dwOutQueue);
 
         /// <summary>
+        /// Starts an overlapped wait for an event on a communications device.
+        /// </summary>
+        /// <param name="hFile">The communications device handle.</param>
+        /// <param name="lpEvtMask">The address of the event mask written on completion.</param>
+        /// <param name="lpOverlapped">The address of the native operation state.</param>
+        /// <returns>True when the operation completes immediately. False indicates a pending operation or an error.</returns>
+        [DllImport(DLL_NAME, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool WaitCommEvent(IntPtr hFile, IntPtr lpEvtMask, IntPtr lpOverlapped);
+
+        /// <summary>
         /// Waits until one or all supplied objects are signaled or the timeout elapses.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]

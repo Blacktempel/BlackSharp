@@ -24,14 +24,22 @@ internal static class SerialPortCloseWorker
 
     #region Public
 
-    public static bool Close(ISerialPortBackend backend, TimeSpan timeout, out Exception exception)
+    /// <summary>
+    /// Queues a backend close request.
+    /// </summary>
+    /// <param name="backend">The open backend to close.</param>
+    /// <param name="timeout">The maximum time to wait for the worker.</param>
+    /// <param name="exception">Receives the failure from a completed close request, or null.</param>
+    /// <param name="dataReceiver">The active receive monitor to stop before closing the backend.</param>
+    /// <returns><see langword="true"/> if the request completed within the timeout.</returns>
+    public static bool Close(ISerialPortBackend backend, TimeSpan timeout, out Exception exception, SerialPortDataReceiver dataReceiver = null)
     {
         if (backend == null)
         {
             throw new ArgumentNullException(nameof(backend));
         }
 
-        var request = new CloseRequest(backend);
+        var request = new CloseRequest(backend, dataReceiver);
         CloseWorker worker = Enqueue(request);
 
         bool completed = timeout == Timeout.InfiniteTimeSpan
@@ -248,9 +256,15 @@ internal static class SerialPortCloseWorker
     {
         #region Constructor
 
-        public CloseRequest(ISerialPortBackend backend)
+        /// <summary>
+        /// Creates a request to stop receive monitoring and close the backend.
+        /// </summary>
+        /// <param name="backend">The open backend to close.</param>
+        /// <param name="dataReceiver">The receive monitor for the backend, if one was started.</param>
+        public CloseRequest(ISerialPortBackend backend, SerialPortDataReceiver dataReceiver)
         {
-            _backend = backend;
+            _backend      = backend;
+            _dataReceiver = dataReceiver;
         }
 
         #endregion
@@ -258,6 +272,12 @@ internal static class SerialPortCloseWorker
         #region Fields
 
         private readonly ISerialPortBackend _backend;
+
+        /// <summary>
+        /// The receive monitor that must exit before the backend is closed.
+        /// </summary>
+        private readonly SerialPortDataReceiver _dataReceiver;
+
         private int _timedOut;
 
         #endregion
@@ -278,6 +298,7 @@ internal static class SerialPortCloseWorker
         {
             try
             {
+                _dataReceiver?.StopAndWait();
                 _backend.RequestAbort();
                 _backend.CloseCore();
             }

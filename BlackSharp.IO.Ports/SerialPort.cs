@@ -2,6 +2,7 @@
 
 using BlackSharp.IO.Ports.Backends;
 using BlackSharp.IO.Ports.Models;
+using System.Diagnostics;
 using System.Text;
 using OS = BlackSharp.Core.Platform.OperatingSystem;
 
@@ -62,6 +63,16 @@ public class SerialPort : IDisposable
         StopBits = stopBits;
     }
 
+    /// <summary>
+    /// Initializes a serial port with a supplied backend.
+    /// </summary>
+    /// <param name="portName">The port name passed to the backend.</param>
+    /// <param name="backend">The backend to open for this instance.</param>
+    internal SerialPort(string portName, ISerialPortBackend backend) : this(portName)
+    {
+        _backendOverride = backend ?? throw new ArgumentNullException(nameof(backend));
+    }
+
     #endregion
 
     #region Fields
@@ -72,7 +83,24 @@ public class SerialPort : IDisposable
     public const int InfiniteTimeout = -1;
 
     private readonly object _sync = new object();
+
+    /// <summary>
+    /// The backend supplied by the internal constructor, if any.
+    /// </summary>
+    private readonly ISerialPortBackend _backendOverride;
+
     private ISerialPortBackend _backend;
+
+    /// <summary>
+    /// The registered receive handlers.
+    /// </summary>
+    private EventHandler _dataReceived;
+
+    /// <summary>
+    /// The receive monitor associated with the currently open backend.
+    /// </summary>
+    private SerialPortDataReceiver _dataReceiver;
+
     private bool _opening;
     private bool _closeRequestedDuringOpen;
     private bool _disposed;
@@ -229,32 +257,39 @@ public class SerialPort : IDisposable
             _opening = true;
         }
 
-        ISerialPortBackend backend = CreateBackend();
+        var backend = _backendOverride ?? CreateBackend();
         bool assigned = false;
 
         try
         {
             backend.Open(settings);
 
-            lock (_sync)
+            try
             {
-                _opening = false;
+                lock (_sync)
+                {
+                    _opening = false;
 
-                if (_disposed || _closeRequestedDuringOpen)
-                {
-                    _closeRequestedDuringOpen = false;
-                    assigned = false;
-                }
-                else
-                {
-                    _backend = backend;
-                    assigned = true;
+                    if (_disposed || _closeRequestedDuringOpen)
+                    {
+                        _closeRequestedDuringOpen = false;
+                    }
+                    else
+                    {
+                        StartDataReceiver(backend);
+
+                        _backend = backend;
+                        assigned = true;
+                    }
                 }
             }
-
-            if (!assigned)
+            finally
             {
-                CloseDetached(backend, CloseTimeout);
+                // Release the opened backend if the session was never published.
+                if (!assigned)
+                {
+                    CloseDetached(backend, CloseTimeout);
+                }
             }
         }
         catch
@@ -293,6 +328,7 @@ public class SerialPort : IDisposable
         ValidateTimeout(timeout, nameof(timeout), allowInfinite: true);
 
         ISerialPortBackend backend;
+        SerialPortDataReceiver dataReceiver;
 
         lock (_sync)
         {
@@ -303,6 +339,9 @@ public class SerialPort : IDisposable
 
             backend = _backend;
             _backend = null;
+
+            dataReceiver = _dataReceiver;
+            _dataReceiver = null;
         }
 
         if (backend == null)
@@ -310,7 +349,7 @@ public class SerialPort : IDisposable
             return true;
         }
 
-        return CloseDetached(backend, timeout);
+        return CloseDetached(backend, timeout, dataReceiver);
     }
 
     /// <summary>
@@ -473,7 +512,75 @@ public class SerialPort : IDisposable
 
     #endregion
 
+    #region Internal
+
+    /// <summary>
+    /// Checks whether the open session has any receive handlers.
+    /// </summary>
+    /// <param name="receiver">The monitor requesting a notification.</param>
+    /// <returns><see langword="true"/> when the current monitor has subscribers.</returns>
+    internal bool HasDataReceivedHandlers(SerialPortDataReceiver receiver)
+    {
+        lock (_sync)
+        {
+            return ReferenceEquals(_dataReceiver, receiver) && _dataReceived != null;
+        }
+    }
+
+    /// <summary>
+    /// Dispatches a receive notification for the currently open session.
+    /// </summary>
+    /// <param name="receiver">The monitor that reported the notification.</param>
+    internal void DispatchDataReceived(SerialPortDataReceiver receiver)
+    {
+        EventHandler handlers;
+
+        lock (_sync)
+        {
+            handlers = ReferenceEquals(_dataReceiver, receiver) ? _dataReceived : null;
+        }
+
+        if (handlers == null)
+        {
+            return;
+        }
+
+        // Stop dispatching if a handler closes the session.
+        foreach (EventHandler handler in handlers.GetInvocationList())
+        {
+            if (!HasDataReceivedHandlers(receiver))
+            {
+                return;
+            }
+
+            try
+            {
+                handler(this, EventArgs.Empty);
+            }
+            catch (Exception exception)
+            {
+                Trace.TraceError("A serial receive handler failed: {0}", exception);
+            }
+        }
+    }
+
+    #endregion
+
     #region Private
+
+    /// <summary>
+    /// Starts receive monitoring for an open backend.
+    /// </summary>
+    /// <param name="backend">The open backend, or null when the port is closed.</param>
+    private void StartDataReceiver(ISerialPortBackend backend)
+    {
+        if (_dataReceiver != null || backend == null || _dataReceived == null)
+        {
+            return;
+        }
+
+        _dataReceiver = new SerialPortDataReceiver(this, backend);
+    }
 
     private SerialPortSettings CreateSettings()
     {
@@ -492,9 +599,17 @@ public class SerialPort : IDisposable
         };
     }
 
-    private bool CloseDetached(ISerialPortBackend backend, TimeSpan timeout)
+    /// <summary>
+    /// Closes a backend that is no longer available through this port.
+    /// </summary>
+    /// <param name="backend">The backend to close.</param>
+    /// <param name="timeout">The maximum time to wait for the close worker.</param>
+    /// <param name="dataReceiver">The receive monitor for the backend, if one was started.</param>
+    /// <returns><see langword="true"/> if the worker completes within the timeout.</returns>
+    /// <exception cref="IOException">Closing the backend failed.</exception>
+    private bool CloseDetached(ISerialPortBackend backend, TimeSpan timeout, SerialPortDataReceiver dataReceiver = null)
     {
-        bool completed = SerialPortCloseWorker.Close(backend, timeout, out var exception);
+        bool completed = SerialPortCloseWorker.Close(backend, timeout, out var exception, dataReceiver);
 
         if (!completed)
         {
@@ -627,6 +742,46 @@ public class SerialPort : IDisposable
         }
 
         return string.Empty;
+    }
+
+    #endregion
+
+    #region Events
+
+    /// <summary>
+    /// Occurs when data is available in the serial receive buffer.
+    /// </summary>
+    /// <remarks>
+    /// Handlers run on a background thread. Multiple arrivals may result in one notification.
+    /// Use <see cref="Read"/> or <see cref="ReadExisting"/> to consume the data.
+    /// A handler that has already started can finish after the port closes.
+    /// </remarks>
+    public event EventHandler DataReceived
+    {
+        add
+        {
+            lock (_sync)
+            {
+                _dataReceived += value;
+
+                try
+                {
+                    StartDataReceiver(_backend);
+                }
+                catch
+                {
+                    _dataReceived -= value;
+                    throw;
+                }
+            }
+        }
+        remove
+        {
+            lock (_sync)
+            {
+                _dataReceived -= value;
+            }
+        }
     }
 
     #endregion

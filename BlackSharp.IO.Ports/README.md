@@ -21,6 +21,7 @@ Its serial-port API uses the underlying operating system directly.
 - Configurable baud rate, data bits, parity and stop bits
 - No flow control, XON/XOFF, RTS/CTS or combined XON/XOFF and RTS/CTS
 - DTR/RTS control, buffer purge, read/write timeouts and close waits
+- Serial receive notifications through `DataReceived`
 - Raw USB reads and writes through `USBDeviceStream` on supported platforms
 - Linux USB discovery with optional vendor and product ID filtering
 - Configurable libusb interfaces, bulk endpoints and kernel-driver detachment

@@ -47,6 +47,17 @@ public static class LibC
     /// <summary>Reports an invalid file descriptor.</summary>
     public const short POLLNVAL = 0x0020;
 
+    /// <summary>Adds a descriptor to an epoll instance.</summary>
+    public const int EPOLL_CTL_ADD = 1;
+    /// <summary>Reports that an epoll descriptor has data available to read.</summary>
+    public const uint EPOLLIN = 0x00000001;
+    /// <summary>Reports an error on an epoll descriptor.</summary>
+    public const uint EPOLLERR = 0x00000008;
+    /// <summary>Reports a hang-up on an epoll descriptor.</summary>
+    public const uint EPOLLHUP = 0x00000010;
+    /// <summary>Enables edge-triggered notifications for an epoll descriptor.</summary>
+    public const uint EPOLLET = 0x80000000;
+
     /// <summary>Applies terminal attributes immediately.</summary>
     public const int TCSANOW = 0;
     /// <summary>Discards unread terminal input.</summary>
@@ -222,6 +233,36 @@ public static class LibC
     /// </summary>
     [DllImport(LIBRARY_NAME, SetLastError = true)]
     public static extern int close(int fd);
+
+    /// <summary>
+    /// Creates an epoll file descriptor.
+    /// </summary>
+    /// <param name="flags">The epoll creation flags.</param>
+    /// <returns>The new descriptor, or -1 on failure.</returns>
+    [DllImport(LIBRARY_NAME, SetLastError = true)]
+    public static extern int epoll_create1(int flags);
+
+    /// <summary>
+    /// Changes the watch for a file descriptor.
+    /// </summary>
+    /// <param name="epollDescriptor">The epoll instance.</param>
+    /// <param name="operation">The operation to perform.</param>
+    /// <param name="descriptor">The watched descriptor.</param>
+    /// <param name="eventData">A pointer to a native epoll event for the current architecture.</param>
+    /// <returns>Zero on success, or -1 on failure.</returns>
+    [DllImport(LIBRARY_NAME, SetLastError = true)]
+    public static extern int epoll_ctl(int epollDescriptor, int operation, int descriptor, IntPtr eventData);
+
+    /// <summary>
+    /// Waits for events on an epoll instance.
+    /// </summary>
+    /// <param name="epollDescriptor">The epoll instance.</param>
+    /// <param name="events">A writable buffer for native epoll events.</param>
+    /// <param name="maximumEventCount">The number of events the buffer can hold.</param>
+    /// <param name="timeoutMilliseconds">The timeout in milliseconds. Use -1 to wait indefinitely.</param>
+    /// <returns>The number of events returned, or -1 on failure.</returns>
+    [DllImport(LIBRARY_NAME, SetLastError = true)]
+    public static extern int epoll_wait(int epollDescriptor, IntPtr events, int maximumEventCount, int timeoutMilliseconds);
 
     /// <summary>
     /// Creates an event file descriptor.

@@ -155,6 +155,99 @@ internal sealed class LinuxSerialPortBackend : ISerialPortBackend
         return total;
     }
 
+    /// <inheritdoc/>
+    public unsafe void MonitorReceivedData(SerialPortDataReceiver receiver)
+    {
+        var cancellationToken = receiver.CancellationToken;
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return;
+        }
+
+        EnsureOpen();
+
+        int epollDescriptor = LinuxNativeMethods.epoll_create1(LinuxNativeMethods.O_CLOEXEC);
+
+        if (epollDescriptor < 0)
+        {
+            throw CreateIOException("Could not create the serial receive event queue.");
+        }
+
+        int cancellationDescriptor = -1;
+
+        try
+        {
+            cancellationDescriptor = LinuxNativeMethods.eventfd(0, LinuxNativeMethods.O_NONBLOCK | LinuxNativeMethods.O_CLOEXEC);
+
+            if (cancellationDescriptor < 0)
+            {
+                throw CreateIOException("Could not create the serial receive cancellation event.");
+            }
+
+            // Reserve room for either the packed or aligned epoll event ABI. The event flags start
+            // at byte zero in both layouts. The remaining bytes hold unused native event data.
+            ulong* eventStorage = stackalloc ulong[2];
+            eventStorage[0] = 0;
+            eventStorage[1] = 0;
+            uint* eventFlags = (uint*)eventStorage;
+            var eventData = (IntPtr)eventStorage;
+
+            // Edge-triggered readiness lets the receiver sleep when application reads leave bytes queued.
+            *eventFlags = LinuxNativeMethods.EPOLLIN | LinuxNativeMethods.EPOLLET;
+
+            if (LinuxNativeMethods.epoll_ctl(epollDescriptor, LinuxNativeMethods.EPOLL_CTL_ADD, _fd, eventData) != 0)
+            {
+                throw CreateIOException("Could not watch the serial port for received data.");
+            }
+
+            *eventFlags = LinuxNativeMethods.EPOLLIN;
+
+            if (LinuxNativeMethods.epoll_ctl(epollDescriptor, LinuxNativeMethods.EPOLL_CTL_ADD, cancellationDescriptor, eventData) != 0)
+            {
+                throw CreateIOException("Could not watch the serial receive cancellation event.");
+            }
+
+            using var registration = cancellationToken.Register(static state => SignalReceiveCancellation((int)state), cancellationDescriptor);
+
+            // Wait for input readiness or cancellation. Retry a wait interrupted by a signal.
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                int result = LinuxNativeMethods.epoll_wait(epollDescriptor, eventData, 1, Timeout.Infinite);
+
+                if (result < 0)
+                {
+                    if (LinuxNativeMethods.Errno == LinuxNativeMethods.EINTR)
+                    {
+                        continue;
+                    }
+
+                    throw CreateIOException("Waiting for serial receive events failed.");
+                }
+
+                if (cancellationToken.IsCancellationRequested
+                 || (*eventFlags & (LinuxNativeMethods.EPOLLERR | LinuxNativeMethods.EPOLLHUP)) != 0)
+                {
+                    return;
+                }
+
+                if ((*eventFlags & LinuxNativeMethods.EPOLLIN) != 0 && BytesToRead > 0)
+                {
+                    receiver.NotifyDataReceived();
+                }
+            }
+        }
+        finally
+        {
+            if (cancellationDescriptor >= 0)
+            {
+                LinuxNativeMethods.close(cancellationDescriptor);
+            }
+
+            LinuxNativeMethods.close(epollDescriptor);
+        }
+    }
+
     public void Write(byte[] buffer, int offset, int count)
     {
         EnsureOpen();
@@ -399,6 +492,25 @@ internal sealed class LinuxSerialPortBackend : ISerialPortBackend
         }
 
         LinuxNativeMethods.tcflush(_fd, LinuxNativeMethods.TCIOFLUSH);
+    }
+
+    /// <summary>
+    /// Signals the event descriptor used to wake the serial receive wait.
+    /// </summary>
+    /// <param name="descriptor">The cancellation event descriptor.</param>
+    private static void SignalReceiveCancellation(int descriptor)
+    {
+        ulong signal = 1;
+
+        // Retry an interrupted write so the receive wait observes cancellation.
+        do
+        {
+            if (LinuxNativeMethods.write(descriptor, ref signal, (UIntPtr)sizeof(ulong)).ToInt64() >= 0)
+            {
+                return;
+            }
+        }
+        while (LinuxNativeMethods.Errno == LinuxNativeMethods.EINTR);
     }
 
     private short Poll(short events, int timeoutMs)

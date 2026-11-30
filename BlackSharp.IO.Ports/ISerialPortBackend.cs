@@ -16,6 +16,12 @@ internal interface ISerialPortBackend
 
     int BytesToRead { get; }
 
+    /// <summary>
+    /// Reports native receive notifications until monitoring stops or the device becomes unavailable.
+    /// </summary>
+    /// <param name="receiver">The notification sink for the open port.</param>
+    void MonitorReceivedData(SerialPortDataReceiver receiver);
+
     void DiscardInBuffer();
 
     void DiscardOutBuffer();

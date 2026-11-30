@@ -18,6 +18,11 @@ internal sealed class WindowsSerialPortBackend : ISerialPortBackend
 
     private const int CancelCompletionWaitMilliseconds = 250;
 
+    /// <summary>
+    /// Selects the Win32 communications event for bytes arriving in the receive buffer.
+    /// </summary>
+    private const uint ReceiveCharacterEvent = 0x0001;
+
     private readonly object _stateLock = new object();
     private IntPtr _handle = WindowsNativeMethods.InvalidHandle;
     private SerialPortSettings _settings;
@@ -99,6 +104,64 @@ internal sealed class WindowsSerialPortBackend : ISerialPortBackend
         {
             SerialPortCloseWorker.Close(this, TimeSpan.Zero, out _);
             throw;
+        }
+    }
+
+    /// <inheritdoc/>
+    public void MonitorReceivedData(SerialPortDataReceiver receiver)
+    {
+        var cancellation = receiver.CancellationToken;
+
+        if (cancellation.IsCancellationRequested)
+        {
+            return;
+        }
+
+        var context = GetOpenOperationContext();
+
+        if (!WindowsNativeMethods.SetCommMask(context.Handle, ReceiveCharacterEvent))
+        {
+            throw CreateIOException($"{nameof(WindowsNativeMethods.SetCommMask)} failed.");
+        }
+
+        // Check for bytes that arrived before the receive event was enabled.
+        if (!cancellation.IsCancellationRequested && BytesToRead > 0)
+        {
+            receiver.NotifyDataReceived();
+        }
+
+        using var operation = new OverlappedIoOperation(sizeof(uint));
+
+        var waitHandles = new[]
+        {
+            cancellation.WaitHandle.SafeWaitHandle.DangerousGetHandle(),
+            operation.EventHandle,
+        };
+
+        // Reuse the native receive-event request after each completed wait.
+        while (!cancellation.IsCancellationRequested)
+        {
+            Marshal.WriteInt32(operation.Buffer, 0);
+
+            if (!WindowsNativeMethods.WaitCommEvent(context.Handle, operation.Buffer, operation.Overlapped))
+            {
+                var error = Marshal.GetLastWin32Error();
+
+                if (error != Win32ErrorCodes.IoPending)
+                {
+                    throw CreateIOException($"{nameof(WindowsNativeMethods.WaitCommEvent)} failed.", error);
+                }
+
+                if (!WaitForReceiveEvent(context.Handle, operation, waitHandles))
+                {
+                    return;
+                }
+            }
+
+            if (!cancellation.IsCancellationRequested && (Marshal.ReadInt32(operation.Buffer) & ReceiveCharacterEvent) != 0)
+            {
+                receiver.NotifyDataReceived();
+            }
         }
     }
 
@@ -318,6 +381,48 @@ internal sealed class WindowsSerialPortBackend : ISerialPortBackend
     #endregion
 
     #region Private
+
+    /// <summary>
+    /// Waits for the pending receive event or cancellation.
+    /// </summary>
+    /// <param name="handle">The native communications handle.</param>
+    /// <param name="operation">The pending receive event request.</param>
+    /// <param name="waitHandles">The cancellation event followed by the request completion event.</param>
+    /// <returns>True on completion. False when cancellation was signaled.</returns>
+    /// <exception cref="IOException">The native wait or request completion failed.</exception>
+    private static bool WaitForReceiveEvent(IntPtr handle, OverlappedIoOperation operation, IntPtr[] waitHandles)
+    {
+        var waitResult = WindowsNativeMethods.WaitForMultipleObjects(
+            (uint)waitHandles.Length, waitHandles, false, WindowsNativeMethods.Infinite);
+
+        if (waitResult == WindowsNativeMethods.WaitObject0 + 1)
+        {
+            if (TryGetOverlappedResult(handle, operation.Overlapped, "receive event", out _))
+            {
+                return true;
+            }
+
+            CancelOverlappedOperation(handle, operation);
+            throw new IOException("The serial port receive event request is still pending after the completion event was signaled.");
+        }
+
+        var error = Marshal.GetLastWin32Error();
+
+        // Cancel the pending receive event request.
+        CancelOverlappedOperation(handle, operation);
+
+        if (waitResult == WindowsNativeMethods.WaitObject0)
+        {
+            return false;
+        }
+
+        if (waitResult == WindowsNativeMethods.WaitFailed)
+        {
+            throw CreateIOException("Waiting for the serial port receive event failed.", error);
+        }
+
+        throw new IOException($"Waiting for the serial port receive event returned unexpected result 0x{waitResult:X8}.");
+    }
 
     private uint CompleteOverlappedOperation(
         IntPtr handle,
