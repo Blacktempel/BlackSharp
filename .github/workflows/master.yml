@@ -1,4 +1,4 @@
-name: Build master
+﻿name: Build master
 
 on:
   push:
@@ -197,11 +197,10 @@ jobs:
       with:
         name: BlackSharp-Libraries-${{ steps.version.outputs.version }}
         path: |
-          BlackSharp.*/bin/Release/net472/
-          BlackSharp.*/bin/Release/net481/
-          BlackSharp.*/bin/Release/netstandard2.0/
-          BlackSharp.*/bin/Release/net8.0/
-          BlackSharp.*/bin/Release/net9.0/
-          BlackSharp.*/bin/Release/net10.0/
-          BlackSharp.*/bin/Release/net11.0/
+          BlackSharp.Core/bin/Release/net*/
+          BlackSharp.IO.HID/bin/Release/net*/
+          BlackSharp.IO.Ports/bin/Release/net*/
+          BlackSharp.MVVM/bin/Release/net*/
+          BlackSharp.Platform.Startup/bin/Release/net*/
+          BlackSharp.UI.Avalonia/bin/Release/net*/
         if-no-files-found: error

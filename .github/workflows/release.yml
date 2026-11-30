@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   workflow_dispatch:
@@ -171,16 +171,25 @@ jobs:
 
           Write-Host "Verified $($packages.Count) BlackSharp NuGet packages at version $env:BLACKSHARP_VERSION."
 
+          $sevenZip = Get-Command -Name 7z, 7zz -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -eq $sevenZip) {
+            throw '7-Zip is required to archive the release assets.'
+          }
+
           $releaseDirectory = (New-Item -ItemType Directory -Path release-assets -Force).FullName
 
-          foreach ($component in @('NuGet', 'Libraries')) {
-            $source = (Resolve-Path -LiteralPath "staging/$component").Path
-            $destination = Join-Path $releaseDirectory "BlackSharp-$component-$env:BLACKSHARP_VERSION.zip"
-            [System.IO.Compression.ZipFile]::CreateFromDirectory(
-              $source,
-              $destination,
-              [System.IO.Compression.CompressionLevel]::Optimal,
-              $true)
+          Push-Location -LiteralPath staging
+          try {
+            foreach ($component in @('NuGet', 'Libraries')) {
+              $destination = Join-Path $releaseDirectory "BlackSharp-$component-$env:BLACKSHARP_VERSION.7z"
+              & $sevenZip.Source a -t7z -mx=9 -m0=LZMA2 $destination $component
+              if ($LASTEXITCODE -ne 0) {
+                throw "7-Zip could not create $destination (exit code $LASTEXITCODE)."
+              }
+            }
+          }
+          finally {
+            Pop-Location
           }
 
       - name: Create draft release
@@ -207,7 +216,10 @@ jobs:
           if ($env:PRERELEASE -eq 'true') {
             $arguments += '--prerelease'
           }
-          $arguments += @(Get-ChildItem -LiteralPath release-assets -Filter '*.zip' -File | Sort-Object Name | ForEach-Object { $_.FullName })
+          foreach ($component in @('Libraries', 'NuGet')) {
+            $archivePath = "release-assets/BlackSharp-$component-$env:RELEASE_TAG.7z"
+            $arguments += (Get-Item -LiteralPath $archivePath -ErrorAction Stop).FullName
+          }
 
           $releaseUrl = gh @arguments
           if ($LASTEXITCODE -ne 0) {
@@ -272,15 +284,25 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           BLACKSHARP_VERSION: ${{ steps.version.outputs.version }}
         run: |
+          $ErrorActionPreference = 'Stop'
+
+          $sevenZip = Get-Command -Name 7z, 7zz -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -eq $sevenZip) {
+            throw '7-Zip is required to extract the release NuGet archive.'
+          }
+
           New-Item -ItemType Directory -Path dist -Force | Out-Null
-          $archiveName = "BlackSharp-NuGet-$env:BLACKSHARP_VERSION.zip"
+          $archiveName = "BlackSharp-NuGet-$env:BLACKSHARP_VERSION.7z"
 
           gh release download $env:RELEASE_TAG --pattern $archiveName --dir dist
           if ($LASTEXITCODE -ne 0) {
             throw 'The release NuGet archive could not be downloaded.'
           }
 
-          Expand-Archive -LiteralPath "dist/$archiveName" -DestinationPath dist/packages
+          & $sevenZip.Source x -t7z -y '-odist/packages' "dist/$archiveName"
+          if ($LASTEXITCODE -ne 0) {
+            throw "7-Zip could not extract $archiveName (exit code $LASTEXITCODE)."
+          }
 
       - name: Log in to NuGet using Trusted Publishing
         id: login
