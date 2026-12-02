@@ -50,6 +50,14 @@ namespace BlackSharp.Core.Interop.Linux.Native
         [DllImport(DLL_NAME)]
         public static extern int XQueryTree(IntPtr display, IntPtr window, out IntPtr root, out IntPtr parent, out IntPtr children, out uint childCount);
 
+        /// <summary>
+        /// Resolves an X11 key symbol name to its numeric value.
+        /// </summary>
+        /// <param name="name">The X11 key symbol name.</param>
+        /// <returns>The key symbol, or zero when the name is unknown.</returns>
+        [DllImport(DLL_NAME)]
+        public static extern UIntPtr XStringToKeysym([MarshalAs(UnmanagedType.LPStr)] string name);
+
         #endregion
     }
 }

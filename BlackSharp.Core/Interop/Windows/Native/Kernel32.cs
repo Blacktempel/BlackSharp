@@ -375,6 +375,22 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern uint GetSystemFirmwareTable(uint firmwareTableProviderSignature, uint firmwareTableId, IntPtr firmwareTableBuffer, uint bufferSize);
 
         /// <summary>
+        /// Adds a string to the global atom table or increments its reference count.
+        /// </summary>
+        /// <param name="value">The atom name.</param>
+        /// <returns>The string atom, or zero when the operation fails.</returns>
+        [DllImport(DLL_NAME, EntryPoint = "GlobalAddAtomW", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        public static extern ushort GlobalAddAtom(string value);
+
+        /// <summary>
+        /// Decrements the reference count of a global string atom.
+        /// </summary>
+        /// <param name="atom">The string atom to release.</param>
+        /// <returns>Zero.</returns>
+        [DllImport(DLL_NAME, ExactSpelling = true, SetLastError = true)]
+        public static extern ushort GlobalDeleteAtom(ushort atom);
+
+        /// <summary>
         /// Retrieves firmware table data into a managed byte buffer.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]

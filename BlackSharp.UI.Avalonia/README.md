@@ -42,7 +42,7 @@ dialog services for Avalonia desktop applications.
 
 ### Desktop integration and utilities
 
-- Global hotkeys with command bindings (Windows)
+- Global hotkeys with command bindings
 - Window click-through (Win32 and X11 with XFixes)
 - Monitor names, device paths and EDID serial numbers (Windows)
 - Dialog icons and theme-aware brushes
