@@ -126,7 +126,7 @@ jobs:
     - name: Pack NuGet packages
       if: runner.os == 'Windows'
       shell: pwsh
-      run: dotnet pack $env:Solution_Name --configuration Release --no-build --no-restore --output "$env:RUNNER_TEMP/BlackSharp-NuGet"
+      run: dotnet pack $env:Solution_Name --configuration Release --no-build --no-restore --output "$env:RUNNER_TEMP/BlackSharp-Build/NuGet"
 
     - name: Verify NuGet package versions
       if: runner.os == 'Windows'
@@ -144,7 +144,7 @@ jobs:
           'BlackSharp.Platform.Startup'
           'BlackSharp.UI.Avalonia'
         )
-        $packages = @(Get-ChildItem -LiteralPath "$env:RUNNER_TEMP/BlackSharp-NuGet" -Filter '*.nupkg' -File | Sort-Object Name)
+        $packages = @(Get-ChildItem -LiteralPath "$env:RUNNER_TEMP/BlackSharp-Build/NuGet" -Filter '*.nupkg' -File | Sort-Object Name)
         if ($packages.Count -ne $expectedPackages.Count) {
           throw "Expected $($expectedPackages.Count) NuGet packages, found $($packages.Count)."
         }
@@ -183,24 +183,56 @@ jobs:
 
         Write-Host "Verified $($packages.Count) BlackSharp NuGet packages at version $env:BLACKSHARP_VERSION."
 
+    - name: Compress build artifacts
+      if: ${{ runner.os == 'Windows' && github.event_name != 'push' && github.event_name != 'pull_request' && inputs.upload_build_artifacts }}
+      shell: pwsh
+      working-directory: ${{ runner.temp }}/BlackSharp-Build
+      env:
+        BLACKSHARP_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $sevenZip = "$env:ProgramFiles/7-Zip/7z.exe"
+
+        $projects = @(
+          'BlackSharp.Core'
+          'BlackSharp.IO.HID'
+          'BlackSharp.IO.Ports'
+          'BlackSharp.MVVM'
+          'BlackSharp.Platform.Startup'
+          'BlackSharp.UI.Avalonia'
+        )
+
+        # Stage each project's framework outputs under its original relative path.
+        foreach ($project in $projects) {
+          $relativeOutput = "$project/bin/Release"
+          $source = Join-Path $env:GITHUB_WORKSPACE $relativeOutput
+          $frameworks = @(Get-ChildItem -LiteralPath $source -Directory -Filter 'net*')
+          if ($frameworks.Count -eq 0) {
+            throw "No compiled framework outputs found for $project."
+          }
+
+          $destination = (New-Item -ItemType Directory -Path "Libraries/$relativeOutput" -Force).FullName
+          $frameworks | Copy-Item -Destination $destination -Recurse
+        }
+
+        & $sevenZip a -t7z -mx=9 -m0=LZMA2 -ms=on "BlackSharp-NuGet-$env:BLACKSHARP_VERSION.7z" 'NuGet/*.nupkg'
+        if ($LASTEXITCODE -ne 0) { throw '7-Zip could not archive the NuGet packages.' }
+
+        & $sevenZip a -t7z -mx=9 -m0=LZMA2 -ms=on "BlackSharp-Libraries-$env:BLACKSHARP_VERSION.7z" Libraries
+        if ($LASTEXITCODE -ne 0) { throw '7-Zip could not archive the compiled libraries.' }
+
     - name: Upload NuGet packages
       if: ${{ runner.os == 'Windows' && github.event_name != 'push' && github.event_name != 'pull_request' && inputs.upload_build_artifacts }}
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
       with:
-        name: BlackSharp-NuGet-${{ steps.version.outputs.version }}
-        path: ${{ runner.temp }}/BlackSharp-NuGet/*.nupkg
+        path: ${{ runner.temp }}/BlackSharp-Build/BlackSharp-NuGet-${{ steps.version.outputs.version }}.7z
+        archive: false
         if-no-files-found: error
 
     - name: Upload compiled libraries
       if: ${{ runner.os == 'Windows' && github.event_name != 'push' && github.event_name != 'pull_request' && inputs.upload_build_artifacts }}
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
       with:
-        name: BlackSharp-Libraries-${{ steps.version.outputs.version }}
-        path: |
-          BlackSharp.Core/bin/Release/net*/
-          BlackSharp.IO.HID/bin/Release/net*/
-          BlackSharp.IO.Ports/bin/Release/net*/
-          BlackSharp.MVVM/bin/Release/net*/
-          BlackSharp.Platform.Startup/bin/Release/net*/
-          BlackSharp.UI.Avalonia/bin/Release/net*/
+        path: ${{ runner.temp }}/BlackSharp-Build/BlackSharp-Libraries-${{ steps.version.outputs.version }}.7z
+        archive: false
         if-no-files-found: error
