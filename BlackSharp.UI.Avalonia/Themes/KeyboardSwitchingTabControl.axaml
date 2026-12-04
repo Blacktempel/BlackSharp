@@ -1,7 +1,90 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:fonts="using:BlackSharp.UI.Avalonia.Global">
+
+    <Geometry x:Key="TabHeaderScrollLeftIcon">M 7,1 L 3,5 L 7,9 L 8,8 L 5,5 L 8,2 Z</Geometry>
+    <Geometry x:Key="TabHeaderScrollRightIcon">M 3,1 L 7,5 L 3,9 L 2,8 L 5,5 L 2,2 Z</Geometry>
+
+    <ControlTheme x:Key="TabHeaderScrollButtonTheme"
+                  TargetType="Button"
+                  BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="{data:ScaleFontBinding Path=FontSize, Factor=2, Source={x:Static fonts:GlobalFontSettings.Current}}"/>
+        <Setter Property="Height" Value="{data:ScaleBinding Path=Bounds.Height, Factor=0.5, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="ClickMode" Value="Press"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="KeyboardSwitchingTabControlTheme"
+                  TargetType="TabControl"
+                  BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <DockPanel>
+                        <!-- Only the headers scroll. The selected page stays in the remaining space. -->
+                        <Grid Name="PART_TabHeaderStrip"
+                              DockPanel.Dock="{TemplateBinding TabStripPlacement}"
+                              ColumnDefinitions="*,Auto,Auto">
+                            <ScrollViewer Name="PART_TabHeaderScrollViewer"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                            </ScrollViewer>
+                            <RepeatButton Name="PART_ScrollTabsLeftButton"
+                                          Grid.Column="1"
+                                          Theme="{StaticResource TabHeaderScrollButtonTheme}"
+                                          IsVisible="False"
+                                          AutomationProperties.Name="{ReflectionBinding ScrollTabsLeftText, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ToolTip.Tip="{ReflectionBinding ScrollTabsLeftText, RelativeSource={RelativeSource TemplatedParent}}">
+                                <PathIcon Width="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                          Height="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                          Data="{StaticResource TabHeaderScrollLeftIcon}"/>
+                            </RepeatButton>
+                            <RepeatButton Name="PART_ScrollTabsRightButton"
+                                          Grid.Column="2"
+                                          Theme="{StaticResource TabHeaderScrollButtonTheme}"
+                                          IsVisible="False"
+                                          AutomationProperties.Name="{ReflectionBinding ScrollTabsRightText, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ToolTip.Tip="{ReflectionBinding ScrollTabsRightText, RelativeSource={RelativeSource TemplatedParent}}">
+                                <PathIcon Width="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                          Height="{Binding FontSize, Source={x:Static fonts:GlobalFontSettings.Current}}"
+                                          Data="{StaticResource TabHeaderScrollRightIcon}"/>
+                            </RepeatButton>
+                        </Grid>
+                        <Panel ClipToBounds="True">
+                            <ContentPresenter Name="PART_SelectedContentHost2"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              IsVisible="False"/>
+                            <ContentPresenter Name="PART_SelectedContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Panel>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- Change header measurement in place. The selected content presenters keep their children. -->
+        <Style Selector="^:single-line[TabStripPlacement=Top] /template/ ScrollViewer#PART_TabHeaderScrollViewer, ^:single-line[TabStripPlacement=Bottom] /template/ ScrollViewer#PART_TabHeaderScrollViewer">
+            <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        </Style>
+    </ControlTheme>
 
     <!-- KeyboardSwitchingTabControl creates the popup outside its control template. -->
     <ControlTheme x:Key="{x:Type Border}" TargetType="Border">

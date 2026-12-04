@@ -79,7 +79,7 @@ Some native functionality is not available on all platforms.
 ### Add the shared resources
 
 Merge the base dictionary in your application's `App.axaml`. Add the styles
-include if you use `BusyPanel`. The scalable dictionary is optional.
+include if you use `BusyPanel` or single-line tabs. The scalable dictionary is optional.
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"

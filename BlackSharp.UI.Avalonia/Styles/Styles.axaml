@@ -5,4 +5,8 @@
 
     <StyleInclude Source="avares://BlackSharp.UI.Avalonia/Styles/BusyPanel.axaml"/>
 
+    <Style Selector="TabControl:keyboard-switching">
+        <Setter Property="Theme" Value="{DynamicResource KeyboardSwitchingTabControlTheme}"/>
+    </Style>
+
 </Styles>

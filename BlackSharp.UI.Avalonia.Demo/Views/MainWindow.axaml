@@ -27,6 +27,8 @@
             <Button x:Name="OpenSettingsButton"
                     Command="{Binding OpenSettingsCommand}"
                     Content="Settings layout"/>
+            <Button Command="{Binding OpenSingleLineTabsCommand}"
+                    Content="Single-line tabs"/>
         </StackPanel>
     </ScrollViewer>
 </Window>

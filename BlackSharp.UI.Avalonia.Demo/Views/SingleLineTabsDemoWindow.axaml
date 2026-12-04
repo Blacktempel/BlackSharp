@@ -1,0 +1,43 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.UI.Avalonia.Demo.Views.SingleLineTabsDemoWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:BlackSharp.UI.Avalonia.Controls;assembly=BlackSharp.UI.Avalonia"
+        Title="Single-line tabs demo"
+        Width="560" Height="280"
+        MinWidth="360" MinHeight="220"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="24"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="12">
+        <TextBlock Text="Use the arrows or scroll over the tab strip to see more tabs. You can also reach the arrows with Tab or switch tabs with Ctrl+Tab."
+                   TextWrapping="Wrap"/>
+        <ToggleButton Grid.Row="1"
+                      x:Name="SingleLineToggle"
+                      Content="Single-line tab strip"
+                      HorizontalAlignment="Left"
+                      IsChecked="True"/>
+        <controls:KeyboardSwitchingTabControl Grid.Row="2" Padding="20"
+                                              IsSingleLine="{Binding #SingleLineToggle.IsChecked, TargetNullValue=False}">
+            <TabItem Header="Overview">
+                <TextBlock Text="Project overview"/>
+            </TabItem>
+            <TabItem Header="Getting started">
+                <TextBlock Text="Getting started guide"/>
+            </TabItem>
+            <TabItem Header="User preferences">
+                <TextBlock Text="User preferences"/>
+            </TabItem>
+            <TabItem Header="Project files">
+                <TextBlock Text="Project files"/>
+            </TabItem>
+            <TabItem Header="Build history">
+                <TextBlock Text="Recent builds"/>
+            </TabItem>
+            <TabItem Header="Documentation">
+                <TextBlock Text="Project documentation"/>
+            </TabItem>
+        </controls:KeyboardSwitchingTabControl>
+    </Grid>
+</Window>

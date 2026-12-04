@@ -3,7 +3,7 @@
 namespace BlackSharp.UI.Avalonia.Demo.Services
 {
     /// <summary>
-    /// Provides access to the settings demo dialog.
+    /// Provides access to the demo dialogs.
     /// </summary>
     public interface IDemoDialogService
     {
@@ -15,6 +15,12 @@ namespace BlackSharp.UI.Avalonia.Demo.Services
         /// <returns>A task that completes when the request finishes.
         /// An opened dialog completes the request on close.</returns>
         Task ShowSettingsAsync();
+
+        /// <summary>
+        /// Opens the single-line tabs demo.
+        /// </summary>
+        /// <returns>A task that completes when the request finishes.</returns>
+        Task ShowSingleLineTabsAsync();
 
         #endregion
     }

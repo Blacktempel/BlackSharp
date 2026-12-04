@@ -7,7 +7,7 @@ using BlackSharp.UI.Avalonia.Demo.Views;
 namespace BlackSharp.UI.Avalonia.Demo.Services
 {
     /// <summary>
-    /// Opens the settings demo as an owned modal dialog.
+    /// Opens the demos as owned modal dialogs.
     /// </summary>
     internal sealed class DemoDialogService : IDemoDialogService
     {
@@ -16,7 +16,7 @@ namespace BlackSharp.UI.Avalonia.Demo.Services
         /// <summary>
         /// Stores the owner window. Stores the font model passed to each settings dialog.
         /// </summary>
-        /// <param name="owner">The window that owns the modal settings dialog.</param>
+        /// <param name="owner">The window that owns the demo dialogs.</param>
         /// <param name="font">The font model shared by the settings dialogs.</param>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="owner"/> or <paramref name="font"/> is null.
@@ -32,7 +32,7 @@ namespace BlackSharp.UI.Avalonia.Demo.Services
         #region Fields
 
         /// <summary>
-        /// Stores the owner of the settings dialog.
+        /// Stores the owner of the demo dialogs.
         /// </summary>
         private readonly Window _owner;
 
@@ -70,6 +70,15 @@ namespace BlackSharp.UI.Avalonia.Demo.Services
             {
                 dialog.Close();
             }
+        }
+
+        /// <summary>
+        /// Opens the single-line tabs window.
+        /// </summary>
+        /// <returns>A task that completes when the modal dialog closes.</returns>
+        public Task ShowSingleLineTabsAsync()
+        {
+            return new SingleLineTabsDemoWindow().ShowDialog(_owner);
         }
 
         #endregion

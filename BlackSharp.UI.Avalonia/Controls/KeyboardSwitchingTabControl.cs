@@ -2,10 +2,12 @@
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using System.Collections.Specialized;
@@ -24,9 +26,38 @@ namespace BlackSharp.UI.Avalonia.Controls
     /// <see cref="ListBoxItem"/> containers. Avalonia's default list appearance supports
     /// the keyboard behavior as well.
     /// </remarks>
+    [PseudoClasses(":keyboard-switching", SingleLinePseudoClass)]
+    [TemplatePart("PART_TabHeaderStrip", typeof(Grid))]
+    [TemplatePart("PART_TabHeaderScrollViewer", typeof(ScrollViewer))]
+    [TemplatePart("PART_ScrollTabsLeftButton", typeof(RepeatButton))]
+    [TemplatePart("PART_ScrollTabsRightButton", typeof(RepeatButton))]
     public class KeyboardSwitchingTabControl : ReorderableTabControl
     {
+        #region Constructor
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="KeyboardSwitchingTabControl"/> class.
+        /// </summary>
+        public KeyboardSwitchingTabControl()
+        {
+            PseudoClasses.Set(":keyboard-switching", true);
+        }
+
+        #endregion
+
         #region Fields
+
+        private const string SingleLinePseudoClass = ":single-line";
+
+        /// <summary>
+        /// Specifies the horizontal distance in device-independent pixels per wheel step.
+        /// </summary>
+        private const double HeaderWheelStep = 50;
+
+        /// <summary>
+        /// Specifies the comparison tolerance in device-independent pixels for header bounds.
+        /// </summary>
+        private const double HeaderEdgeTolerance = 0.5;
 
         /// <summary>
         /// Provides the default text preview for switcher items.
@@ -72,9 +103,47 @@ namespace BlackSharp.UI.Avalonia.Controls
         /// </summary>
         private Window _window;
 
+        /// <summary>
+        /// Holds the tab header viewport beside the scroll buttons.
+        /// </summary>
+        private Grid _tabHeaderStrip;
+
+        /// <summary>
+        /// Holds the scroll viewer for the tab headers.
+        /// </summary>
+        private ScrollViewer _tabHeaderScrollViewer;
+
+        /// <summary>
+        /// Holds the button for scrolling toward the leading end of the tab strip.
+        /// </summary>
+        private RepeatButton _scrollTabsLeftButton;
+
+        /// <summary>
+        /// Holds the button for scrolling toward the trailing end of the tab strip.
+        /// </summary>
+        private RepeatButton _scrollTabsRightButton;
+
         #endregion
 
         #region Avalonia Properties
+
+        /// <summary>
+        /// Defines the <see cref="IsSingleLine"/> property.
+        /// </summary>
+        public static readonly StyledProperty<bool> IsSingleLineProperty =
+            AvaloniaProperty.Register<KeyboardSwitchingTabControl, bool>(nameof(IsSingleLine));
+
+        /// <summary>
+        /// Defines the <see cref="ScrollTabsLeftText"/> property.
+        /// </summary>
+        public static readonly StyledProperty<string> ScrollTabsLeftTextProperty =
+            AvaloniaProperty.Register<KeyboardSwitchingTabControl, string>(nameof(ScrollTabsLeftText), "Scroll tabs left");
+
+        /// <summary>
+        /// Defines the <see cref="ScrollTabsRightText"/> property.
+        /// </summary>
+        public static readonly StyledProperty<string> ScrollTabsRightTextProperty =
+            AvaloniaProperty.Register<KeyboardSwitchingTabControl, string>(nameof(ScrollTabsRightText), "Scroll tabs right");
 
         /// <summary>
         /// Defines the <see cref="SwitchItemTemplate"/> property.
@@ -85,6 +154,38 @@ namespace BlackSharp.UI.Avalonia.Controls
         #endregion
 
         #region Properties
+
+        /// <summary>
+        /// Gets or sets whether the horizontal tab strip scrolls in a single row.
+        /// </summary>
+        /// <remarks>
+        /// Merge <c>avares://BlackSharp.UI.Avalonia/Themes/Themes.axaml</c> for the header template.
+        /// Include <c>avares://BlackSharp.UI.Avalonia/Styles/Styles.axaml</c> for the theme selector.
+        /// The layout applies to top and bottom tab strips.
+        /// </remarks>
+        public bool IsSingleLine
+        {
+            get => GetValue(IsSingleLineProperty);
+            set => SetValue(IsSingleLineProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the tooltip and accessible name of the left scroll button.
+        /// </summary>
+        public string ScrollTabsLeftText
+        {
+            get => GetValue(ScrollTabsLeftTextProperty);
+            set => SetValue(ScrollTabsLeftTextProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the tooltip and accessible name of the right scroll button.
+        /// </summary>
+        public string ScrollTabsRightText
+        {
+            get => GetValue(ScrollTabsRightTextProperty);
+            set => SetValue(ScrollTabsRightTextProperty, value);
+        }
 
         /// <summary>
         /// Gets or sets the template used to display items in the keyboard switcher.
@@ -104,6 +205,61 @@ namespace BlackSharp.UI.Avalonia.Controls
         #endregion
 
         #region Protected
+
+        /// <inheritdoc/>
+        protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+        {
+            if (_tabHeaderStrip != null)
+            {
+                _tabHeaderStrip.RemoveHandler(PointerWheelChangedEvent, OnTabHeaderPointerWheelChanged);
+                _tabHeaderStrip.SizeChanged -= OnTabHeaderSizeChanged;
+            }
+
+            if (_tabHeaderScrollViewer != null)
+            {
+                _tabHeaderScrollViewer.ScrollChanged -= OnTabHeaderScrollChanged;
+            }
+
+            if (_scrollTabsLeftButton != null)
+            {
+                _scrollTabsLeftButton.Click -= OnScrollTabsLeftClick;
+            }
+
+            if (_scrollTabsRightButton != null)
+            {
+                _scrollTabsRightButton.Click -= OnScrollTabsRightClick;
+            }
+
+            base.OnApplyTemplate(e);
+
+            _tabHeaderStrip        = e.NameScope.Find<Grid        >("PART_TabHeaderStrip"       );
+            _tabHeaderScrollViewer = e.NameScope.Find<ScrollViewer>("PART_TabHeaderScrollViewer");
+            _scrollTabsLeftButton  = e.NameScope.Find<RepeatButton>("PART_ScrollTabsLeftButton" );
+            _scrollTabsRightButton = e.NameScope.Find<RepeatButton>("PART_ScrollTabsRightButton");
+
+            if (_tabHeaderStrip != null)
+            {
+                _tabHeaderStrip.AddHandler(PointerWheelChangedEvent, OnTabHeaderPointerWheelChanged, RoutingStrategies.Tunnel);
+                _tabHeaderStrip.SizeChanged += OnTabHeaderSizeChanged;
+            }
+
+            if (_tabHeaderScrollViewer != null)
+            {
+                _tabHeaderScrollViewer.ScrollChanged += OnTabHeaderScrollChanged;
+            }
+
+            if (_scrollTabsLeftButton != null)
+            {
+                _scrollTabsLeftButton.Click += OnScrollTabsLeftClick;
+            }
+
+            if (_scrollTabsRightButton != null)
+            {
+                _scrollTabsRightButton.Click += OnScrollTabsRightClick;
+            }
+
+            UpdateTabHeaderNavigation();
+        }
 
         /// <inheritdoc/>
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -158,9 +314,155 @@ namespace BlackSharp.UI.Avalonia.Controls
             base.OnDetachedFromVisualTree(e);
         }
 
+        /// <inheritdoc/>
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            base.OnPropertyChanged(change);
+
+            if (change.Property == IsSingleLineProperty)
+            {
+                PseudoClasses.Set(SingleLinePseudoClass, change.GetNewValue<bool>());
+            }
+
+            if (change.Property == IsSingleLineProperty || change.Property == TabStripPlacementProperty)
+            {
+                UpdateTabHeaderNavigation();
+            }
+        }
+
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Updates the scroll buttons when the header strip changes size.
+        /// </summary>
+        /// <param name="sender">The header strip.</param>
+        /// <param name="e">The size change event.</param>
+        private void OnTabHeaderSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            UpdateTabHeaderNavigation();
+        }
+
+        /// <summary>
+        /// Updates the scroll buttons when the header scroll metrics change.
+        /// </summary>
+        /// <param name="sender">The header scroll viewer.</param>
+        /// <param name="e">The scroll change event.</param>
+        private void OnTabHeaderScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            if (ReferenceEquals(e.Source, _tabHeaderScrollViewer))
+            {
+                UpdateTabHeaderNavigation();
+            }
+        }
+
+        /// <summary>
+        /// Moves the header viewport toward the leading end of the strip.
+        /// </summary>
+        /// <param name="sender">The left scroll button.</param>
+        /// <param name="e">The click event.</param>
+        private void OnScrollTabsLeftClick(object sender, RoutedEventArgs e)
+        {
+            ScrollTabHeaders(-(_tabHeaderScrollViewer?.Viewport.Width ?? 0) / 2);
+        }
+
+        /// <summary>
+        /// Moves the header viewport toward the trailing end of the strip.
+        /// </summary>
+        /// <param name="sender">The right scroll button.</param>
+        /// <param name="e">The click event.</param>
+        private void OnScrollTabsRightClick(object sender, RoutedEventArgs e)
+        {
+            ScrollTabHeaders((_tabHeaderScrollViewer?.Viewport.Width ?? 0) / 2);
+        }
+
+        /// <summary>
+        /// Translates wheel movement over the header strip into horizontal scrolling.
+        /// </summary>
+        /// <param name="sender">The header strip.</param>
+        /// <param name="e">The pointer wheel event.</param>
+        private void OnTabHeaderPointerWheelChanged(object sender, PointerWheelEventArgs e)
+        {
+            if ((e.KeyModifiers & (KeyModifiers.Alt | KeyModifiers.Control | KeyModifiers.Meta)) != KeyModifiers.None)
+            {
+                return;
+            }
+
+            // A horizontal gesture supplies its own axis.
+            // A vertical wheel scrolls the same viewport.
+            var delta = e.Delta.Y;
+
+            if (e.Delta.X != 0)
+            {
+                delta = FlowDirection == FlowDirection.RightToLeft ? -e.Delta.X : e.Delta.X;
+            }
+
+            e.Handled = ScrollTabHeaders(-delta * HeaderWheelStep);
+        }
+
+        /// <summary>
+        /// Adds a horizontal distance to the header viewport offset.
+        /// </summary>
+        /// <param name="distance">The signed distance in device-independent pixels.</param>
+        /// <returns>Whether the scroll viewer changed its offset.</returns>
+        private bool ScrollTabHeaders(double distance)
+        {
+            var viewer = _tabHeaderScrollViewer;
+            if (!IsSingleLine || TabStripPlacement is not (Dock.Top or Dock.Bottom) || viewer == null)
+            {
+                return false;
+            }
+
+            var offset = viewer.Offset;
+            viewer.SetCurrentValue(ScrollViewer.OffsetProperty, offset.WithX(offset.X + distance));
+
+            return viewer.Offset != offset;
+        }
+
+        /// <summary>
+        /// Shows the scroll buttons for an overflowing strip. Dims the arrow at each scroll limit.
+        /// </summary>
+        private void UpdateTabHeaderNavigation()
+        {
+            var viewer = _tabHeaderScrollViewer;
+            var strip  = _tabHeaderStrip;
+
+            if (viewer == null || strip == null)
+            {
+                return;
+            }
+
+            // The full strip width excludes the feedback from reserving space for the buttons.
+            var hasOverflow = IsSingleLine
+                && TabStripPlacement is Dock.Top or Dock.Bottom
+                && strip.Bounds.Width > 0
+                && viewer.Extent.Width - strip.Bounds.Width > HeaderEdgeTolerance;
+
+            // Both buttons retain focus at the limits. Only the arrows indicate the available direction.
+            UpdateScrollButton(_scrollTabsLeftButton , hasOverflow, viewer.Offset.X > HeaderEdgeTolerance);
+            UpdateScrollButton(_scrollTabsRightButton, hasOverflow, viewer.ScrollBarMaximum.X - viewer.Offset.X > HeaderEdgeTolerance);
+        }
+
+        /// <summary>
+        /// Sets a scroll button's visibility and the opacity of its icon.
+        /// </summary>
+        /// <param name="button">The scroll button, if present in the template.</param>
+        /// <param name="isVisible">Whether the header strip overflows.</param>
+        /// <param name="canScroll">Whether the viewport can move in the button's direction.</param>
+        private static void UpdateScrollButton(RepeatButton button, bool isVisible, bool canScroll)
+        {
+            if (button == null)
+            {
+                return;
+            }
+
+            button.IsVisible = isVisible;
+            if (button.Content is PathIcon icon)
+            {
+                icon.Opacity = canScroll ? 1 : 0.4;
+            }
+        }
 
         /// <summary>
         /// Checks whether an item at the given index can be activated by the switcher.
