@@ -13,10 +13,26 @@ namespace BlackSharp.Core.Interop.Windows.Mutexes
         /// Constructs a new object and locks given mutex.
         /// </summary>
         /// <param name="worldMutex">Mutex to automatically lock and unlock.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="worldMutex"/> is <see langword="null"/>.</exception>
         public WorldMutexGuard(WorldMutex worldMutex)
         {
             _WorldMutex   = worldMutex ?? throw new ArgumentNullException(nameof(worldMutex));
             _LockAcquired = _WorldMutex.Lock();
+        }
+
+        /// <summary>
+        /// Attempts to acquire the mutex with the specified timeout.
+        /// </summary>
+        /// <param name="worldMutex">The mutex to acquire.</param>
+        /// <param name="timeoutMilliseconds">The wait limit in milliseconds. Use zero for an immediate attempt.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="worldMutex"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// The timeout exceeds <see cref="int.MaxValue"/> for a managed mutex.
+        /// </exception>
+        public WorldMutexGuard(WorldMutex worldMutex, uint timeoutMilliseconds)
+        {
+            _WorldMutex   = worldMutex ?? throw new ArgumentNullException(nameof(worldMutex));
+            _LockAcquired = _WorldMutex.Lock(timeoutMilliseconds);
         }
 
         #endregion
