@@ -67,6 +67,12 @@ namespace BlackSharp.UI.Avalonia.Controls
                 defaultBindingMode: BindingMode.TwoWay);
 
         /// <summary>
+        /// Defines the <see cref="ShowCategoryToggle"/> property.
+        /// </summary>
+        public static readonly StyledProperty<bool> ShowCategoryToggleProperty =
+            AvaloniaProperty.Register<SettingsCategoryPanel, bool>(nameof(ShowCategoryToggle), true);
+
+        /// <summary>
         /// Defines the <see cref="CategoryToggleToolTip"/> property.
         /// </summary>
         public static readonly StyledProperty<string> CategoryToggleToolTipProperty =
@@ -145,6 +151,18 @@ namespace BlackSharp.UI.Avalonia.Controls
         {
             get => GetValue(IsCategoryPaneExpandedProperty);
             set => SetValue(IsCategoryPaneExpandedProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets whether the default template displays the category toggle.
+        /// </summary>
+        /// <remarks>
+        /// The default value is <see langword="true"/>.
+        /// </remarks>
+        public bool ShowCategoryToggle
+        {
+            get => GetValue(ShowCategoryToggleProperty);
+            set => SetValue(ShowCategoryToggleProperty, value);
         }
 
         /// <summary>

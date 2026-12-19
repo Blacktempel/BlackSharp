@@ -132,6 +132,7 @@
                     <ToggleButton x:Name="PART_CategoryToggle"
                                   Grid.Column="1"
                                   Theme="{StaticResource SettingsCategoryToggleTheme}"
+                                  IsVisible="{TemplateBinding ShowCategoryToggle}"
                                   IsChecked="{Binding IsCategoryPaneExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                   AutomationProperties.Name="{TemplateBinding CategoryToggleToolTip}"
                                   ToolTip.Tip="{TemplateBinding CategoryToggleToolTip}">
