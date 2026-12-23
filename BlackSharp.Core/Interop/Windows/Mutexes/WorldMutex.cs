@@ -50,7 +50,7 @@ namespace BlackSharp.Core.Interop.Windows.Mutexes
 
         #region Constants
 
-        internal const uint TWO_SECONDS = 2000;
+        internal const uint LockTimeout = 2000;
 
         internal const int SECURITY_DESCRIPTOR_REVISION = 1;
         internal const int SECURITY_WORLD_RID = 0x00;
@@ -90,11 +90,11 @@ namespace BlackSharp.Core.Interop.Windows.Mutexes
         #region Public
 
         /// <summary>
-        /// Attempts to lock the mutex with specified timeout (default is 2 seconds).
+        /// Attempts to lock the mutex with specified timeout.
         /// </summary>
         /// <param name="millisecondsTimeout">The timeout in milliseconds to wait for the mutex.</param>
         /// <returns>Returns true if the mutex was successfully locked within the specified timeout, false otherwise.</returns>
-        public bool Lock(uint millisecondsTimeout = TWO_SECONDS)
+        public bool Lock(uint millisecondsTimeout = LockTimeout)
         {
             if (_Disposed)
             {
@@ -105,8 +105,7 @@ namespace BlackSharp.Core.Interop.Windows.Mutexes
             {
                 try
                 {
-                    return _ManagedMutex.WaitOne(
-                        TimeSpan.FromMilliseconds(millisecondsTimeout));
+                    return _ManagedMutex.WaitOne(TimeSpan.FromMilliseconds(millisecondsTimeout));
                 }
                 catch (AbandonedMutexException)
                 {
