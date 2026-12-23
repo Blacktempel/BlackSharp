@@ -239,6 +239,23 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern IntPtr CreateMutex(ref SecurityAttributes lpMutexAttributes, bool bInitialOwner, string lpName);
 
         /// <summary>
+        /// Creates a Windows named pipe instance.
+        /// </summary>
+        /// <param name="name">The Win32 pipe path.</param>
+        /// <param name="openMode">The pipe access mode and handle flags.</param>
+        /// <param name="pipeMode">The transmission, read, wait and remote-client mode flags.</param>
+        /// <param name="maximumInstances">The maximum instance count, or the Win32 unlimited-instance sentinel.</param>
+        /// <param name="outputBufferSize">The requested output buffer size in bytes.</param>
+        /// <param name="inputBufferSize">The requested input buffer size in bytes.</param>
+        /// <param name="defaultTimeout">The default wait timeout in milliseconds.</param>
+        /// <param name="attributes">The security descriptor and handle inheritance settings.</param>
+        /// <returns>The pipe handle, or an invalid handle on failure.</returns>
+        [DllImport(DLL_NAME, EntryPoint = "CreateNamedPipeW", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        public static extern SafePipeHandle CreateNamedPipe(
+            string name, uint openMode, uint pipeMode, uint maximumInstances, uint outputBufferSize,
+            uint inputBufferSize, uint defaultTimeout, ref SecurityAttributes attributes);
+
+        /// <summary>
         /// Sends a control code to a device using unmanaged buffers.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]
@@ -258,6 +275,16 @@ namespace BlackSharp.Core.Interop.Windows.Native
         [DllImport(DLL_NAME, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool DeviceIoControl(SafeFileHandle hDevice, uint dwIoControlCode, IntPtr lpInBuffer, uint nInBufferSize, IntPtr lpOutBuffer, uint nOutBufferSize, out uint lpBytesReturned, ref NativeOverlappedData lpOverlapped);
+
+        /// <summary>
+        /// Enumerates firmware table identifiers from the selected Windows firmware provider.
+        /// </summary>
+        /// <param name="provider">The firmware provider signature.</param>
+        /// <param name="buffer">The destination buffer, or null to query the required size.</param>
+        /// <param name="bufferSize">The size of the buffer in bytes.</param>
+        /// <returns>The bytes written, the required size if the buffer is too small or null, or zero on failure.</returns>
+        [DllImport(DLL_NAME, ExactSpelling = true, SetLastError = true)]
+        public static extern uint EnumSystemFirmwareTables(uint provider, [Out] byte[] buffer, uint bufferSize);
 
         /// <summary>
         /// Performs an extended function on a communications device.
@@ -342,10 +369,24 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern bool GetDiskFreeSpaceEx(string directoryName, out ulong freeBytesAvailableToCaller, out ulong totalNumberOfBytes, out ulong totalNumberOfFreeBytes);
 
         /// <summary>
+        /// Reads the termination status of a process.
+        /// </summary>
+        [DllImport(DLL_NAME, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetExitCodeProcess(SafeProcessHandle process, out uint exitCode);
+
+        /// <summary>
         /// Retrieves a module handle from the current process.
         /// </summary>
         [DllImport(DLL_NAME, CharSet = CharSet.Unicode, SetLastError = true)]
         public static extern IntPtr GetModuleHandle(string moduleName);
+
+        /// <summary>
+        /// Reads the server process identifier from a connected named pipe.
+        /// </summary>
+        [DllImport(DLL_NAME, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetNamedPipeServerProcessId(SafePipeHandle pipe, out int processID);
 
         /// <summary>
         /// Retrieves the result of an overlapped operation by native handle.
@@ -394,7 +435,7 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// Retrieves firmware table data into a managed byte buffer.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]
-        public static extern uint GetSystemFirmwareTable(uint firmwareTableProviderSignature, uint firmwareTableId, [Out] byte[] firmwareTableBuffer, uint bufferSize);
+        public static extern uint GetSystemFirmwareTable(uint firmwareTableProviderSignature, uint firmwareTableID, [Out] byte[] firmwareTableBuffer, uint bufferSize);
 
         /// <summary>
         /// Retrieves current physical and virtual memory statistics.
@@ -434,6 +475,12 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern IntPtr OpenMutex(uint dwDesiredAccess, bool bInheritHandle, string lpName);
 
         /// <summary>
+        /// Opens a process with the specified access rights.
+        /// </summary>
+        [DllImport(DLL_NAME, SetLastError = true)]
+        public static extern SafeProcessHandle OpenProcess(uint desiredAccess, [MarshalAs(UnmanagedType.Bool)] bool inheritHandle, int processID);
+
+        /// <summary>
         /// Discards communications operations or buffers by native handle.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]
@@ -452,6 +499,13 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// </summary>
         [DllImport(DLL_NAME, CharSet = CharSet.Unicode, SetLastError = true)]
         public static extern uint QueryDosDevice(string deviceName, char[] targetPath, int maxCharacters);
+
+        /// <summary>
+        /// Reads the Win32 path of a process image.
+        /// </summary>
+        [DllImport(DLL_NAME, CharSet = CharSet.Unicode, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool QueryFullProcessImageName(SafeProcessHandle process, uint flags, StringBuilder imagePath, ref uint length);
 
         /// <summary>
         /// Reads bytes from a native file handle.

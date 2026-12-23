@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Interop.Windows.Structures;
+using Microsoft.Win32.SafeHandles;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -130,14 +131,18 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// Allocates and initializes a security identifier.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]
-        public static extern bool AllocateAndInitializeSid(ref SidIdentifierAuthority pIdentifierAuthority, byte nSubAuthorityCount, int dwSubAuthority0, int dwSubAuthority1, int dwSubAuthority2, int dwSubAuthority3, int dwSubAuthority4, int dwSubAuthority5, int dwSubAuthority6, int dwSubAuthority7, out IntPtr pSid);
+        public static extern bool AllocateAndInitializeSid(ref SidIdentifierAuthority pIdentifierAuthority,
+            byte nSubAuthorityCount, int dwSubAuthority0, int dwSubAuthority1, int dwSubAuthority2, int dwSubAuthority3,
+            int dwSubAuthority4, int dwSubAuthority5, int dwSubAuthority6, int dwSubAuthority7, out IntPtr pSid);
 
         /// <summary>
         /// Changes the configuration of an installed service.
         /// </summary>
         [DllImport(DLL_NAME, CharSet = CharSet.Unicode, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool ChangeServiceConfig(IntPtr service, uint serviceType, uint startType, uint errorControl, string binaryPathName, string loadOrderGroup, IntPtr tagId, string dependencies, string serviceStartName, string password, string displayName);
+        public static extern bool ChangeServiceConfig(IntPtr service, uint serviceType, uint startType, uint errorControl,
+            string binaryPathName, string loadOrderGroup, IntPtr tagId, string dependencies, string serviceStartName,
+            string password, string displayName);
 
         /// <summary>
         /// Closes a service-control handle.
@@ -157,7 +162,7 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// Converts a security identifier to its canonical string representation.
         /// </summary>
         /// <param name="sid">The native security identifier.</param>
-        /// <param name="text">Receives a UTF-16 string that the caller must release with Kernel32.LocalFree.</param>
+        /// <param name="text">Receives a UTF-16 string that the caller must release with <see cref="Kernel32.LocalFree"/>.</param>
         /// <returns>Whether conversion succeeded; the last Windows error is set on failure.</returns>
         [DllImport(DLL_NAME, EntryPoint = "ConvertSidToStringSidW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
@@ -168,7 +173,7 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// </summary>
         /// <param name="value">The security descriptor in SDDL format.</param>
         /// <param name="revision">The security descriptor revision.</param>
-        /// <param name="descriptor">Receives a descriptor that the caller must release with Kernel32.LocalFree.</param>
+        /// <param name="descriptor">Receives a descriptor that the caller must release with <see cref="Kernel32.LocalFree"/>.</param>
         /// <param name="size">Receives the descriptor size in bytes.</param>
         /// <returns>Whether conversion succeeded; the last Windows error is set on failure.</returns>
         [DllImport(DLL_NAME, EntryPoint = "ConvertStringSecurityDescriptorToSecurityDescriptorW", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -179,7 +184,9 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// Creates a service in the service-control database.
         /// </summary>
         [DllImport(DLL_NAME, CharSet = CharSet.Unicode, SetLastError = true)]
-        public static extern IntPtr CreateService(IntPtr serviceControlManager, string serviceName, string displayName, uint desiredAccess, uint serviceType, uint startType, uint errorControl, string binaryPathName, string loadOrderGroup, IntPtr tagId, string dependencies, string serviceStartName, string password);
+        public static extern IntPtr CreateService(IntPtr serviceControlManager, string serviceName, string displayName,
+            uint desiredAccess, uint serviceType, uint startType, uint errorControl, string binaryPathName,
+            string loadOrderGroup, IntPtr tagId, string dependencies, string serviceStartName, string password);
 
         /// <summary>
         /// Marks a service for deletion.
@@ -215,10 +222,28 @@ namespace BlackSharp.Core.Interop.Windows.Native
         /// <param name="group">Receives the primary group identifier within the returned descriptor.</param>
         /// <param name="dacl">Receives the discretionary access-control list within the returned descriptor.</param>
         /// <param name="sacl">Receives the system access-control list within the returned descriptor.</param>
-        /// <param name="descriptor">Receives a descriptor that the caller must release with Kernel32.LocalFree.</param>
+        /// <param name="descriptor">Receives a descriptor that the caller must release with <see cref="Kernel32.LocalFree"/>.</param>
         /// <returns>Zero on success, or the Windows error code on failure.</returns>
         [DllImport(DLL_NAME, EntryPoint = "GetNamedSecurityInfoW", CharSet = CharSet.Unicode)]
-        public static extern uint GetNamedSecurityInfo(string path, int type, uint information, out IntPtr owner, out IntPtr group, out IntPtr dacl, out IntPtr sacl, out IntPtr descriptor);
+        public static extern uint GetNamedSecurityInfo(string path, int type, uint information, out IntPtr owner,
+            out IntPtr group, out IntPtr dacl, out IntPtr sacl, out IntPtr descriptor);
+
+        /// <summary>
+        /// Retrieves security information from an open Windows handle.
+        /// </summary>
+        /// <param name="handle">The object handle.</param>
+        /// <param name="objectType">The native object type identifier.</param>
+        /// <param name="information">The requested security information flags.</param>
+        /// <param name="owner">Receives the owner SID pointer within the descriptor.</param>
+        /// <param name="group">A pointer to the primary group output slot, or zero.</param>
+        /// <param name="dacl">A pointer to the discretionary ACL output slot, or zero.</param>
+        /// <param name="sacl">A pointer to the system ACL output slot, or zero.</param>
+        /// <param name="descriptor">Receives the security descriptor. Release it with <see cref="Kernel32.LocalFree"/>.</param>
+        /// <returns>Zero on success, or a Win32 error code.</returns>
+        [DllImport(DLL_NAME, ExactSpelling = true)]
+        public static extern uint GetSecurityInfo(
+            SafePipeHandle handle, int objectType, uint information, out IntPtr owner,
+            IntPtr group, IntPtr dacl, IntPtr sacl, out IntPtr descriptor);
 
         /// <summary>
         /// Initializes an access-control list.
