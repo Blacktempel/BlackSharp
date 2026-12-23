@@ -245,6 +245,18 @@ namespace BlackSharp.Core.Interop.Windows.Native
         public static extern IntPtr OpenService(IntPtr serviceControlManager, string serviceName, uint desiredAccess);
 
         /// <summary>
+        /// Reads the configuration of an installed service.
+        /// </summary>
+        /// <param name="service">A service handle with configuration query access.</param>
+        /// <param name="configuration">The output buffer. Pass <see cref="IntPtr.Zero"/> with a zero buffer size to query the required size.</param>
+        /// <param name="bufferSize">The size of the output buffer in bytes.</param>
+        /// <param name="bytesNeeded">Receives the required size in bytes if the buffer is too small.</param>
+        /// <returns>Whether the query succeeded. Windows sets the last error on failure.</returns>
+        [DllImport(DLL_NAME, EntryPoint = "QueryServiceConfigW", ExactSpelling = true, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool QueryServiceConfig(IntPtr service, IntPtr configuration, uint bufferSize, out uint bytesNeeded);
+
+        /// <summary>
         /// Closes an open registry key.
         /// </summary>
         [DllImport(DLL_NAME, SetLastError = true)]
